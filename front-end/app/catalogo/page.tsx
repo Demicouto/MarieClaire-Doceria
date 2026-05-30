@@ -2,8 +2,9 @@ import Image from "next/image";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import styles from "./catalogo.module.css";
+import { apiFetch, formatCurrency, formatDate, type ApiProduct, type ApiReview } from "@/lib/api";
 
-const products = [
+const fallbackProducts = [
   {
     name: "Brownie recheado",
     price: "R$ 151,20",
@@ -36,7 +37,7 @@ const products = [
   },
 ];
 
-const reviews = [
+const fallbackReviews = [
   {
     quote: "Simplesmente perfeito! O melhor\nbrownie que comemos na\nfaculdade",
     product: "Brownie Tradicional",
@@ -63,7 +64,36 @@ const reviews = [
   },
 ];
 
-export default function CatalogoPage() {
+function mapProduct(product: ApiProduct) {
+  const hasPromotion = Boolean(product.promotionalPrice);
+
+  return {
+    id: product.id,
+    name: product.name,
+    price: formatCurrency(hasPromotion ? product.promotionalPrice : product.price),
+    oldPrice: hasPromotion ? formatCurrency(product.price) : "",
+    image: product.imageUrl || "/figma/catalogo/review-1.png",
+  };
+}
+
+function mapReview(review: ApiReview) {
+  return {
+    id: review.id,
+    quote: review.comment,
+    product: review.product?.name ?? review.customerName,
+    date: formatDate(review.createdAt),
+    image: review.imageUrl || review.product?.imageUrl || "/figma/catalogo/review-1.png",
+  };
+}
+
+export default async function CatalogoPage() {
+  const [apiProducts, apiReviews] = await Promise.all([
+    apiFetch<ApiProduct[]>("/products", []),
+    apiFetch<ApiReview[]>("/reviews", []),
+  ]);
+  const products = apiProducts.length ? apiProducts.map(mapProduct) : fallbackProducts;
+  const reviews = apiReviews.length ? apiReviews.map(mapReview) : fallbackReviews;
+
   return (
     <>
       <Header />
@@ -87,7 +117,7 @@ export default function CatalogoPage() {
                     <h2>{product.name}</h2>
                     <p className={styles.priceWrap}>
                       <span className={styles.price}>{product.price}</span>
-                      <span className={styles.oldPrice}>{product.oldPrice}</span>
+                      {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
                     </p>
                   </div>
                 </article>
