@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import AddToCartButton from "./components/AddToCartButton";
 import styles from "./home.module.css";
 import { apiFetch, formatCurrency, formatDate, type ApiProduct, type ApiReview } from "@/lib/api";
 
@@ -85,11 +86,20 @@ function mapProduct(product: ApiProduct) {
 
   return {
     id: product.id,
+    slug: product.slug,
     name: product.name,
     price: formatCurrency(hasPromotion ? product.promotionalPrice : product.price),
     oldPrice: hasPromotion ? formatCurrency(product.price) : "",
     image: product.imageUrl || "/figma/catalogo/review-1.png",
+    unitPrice: Number(hasPromotion ? product.promotionalPrice : product.price),
   };
+}
+
+type ProductCard = ReturnType<typeof mapProduct>;
+type FallbackProduct = (typeof fallbackProducts)[number];
+
+function isProductCard(product: ProductCard | FallbackProduct): product is ProductCard {
+  return "id" in product && typeof product.id === "string";
 }
 
 function mapReview(review: ApiReview) {
@@ -107,7 +117,7 @@ export default async function Home() {
     apiFetch<ApiProduct[]>("/products?featured=true", []),
     apiFetch<ApiReview[]>("/reviews", []),
   ]);
-  const products = apiProducts.length ? apiProducts.map(mapProduct) : fallbackProducts;
+  const products: Array<ProductCard | FallbackProduct> = apiProducts.length ? apiProducts.map(mapProduct) : fallbackProducts;
   const reviews = apiReviews.length ? apiReviews.map(mapReview) : fallbackReviews;
 
   return (
@@ -141,9 +151,9 @@ export default async function Home() {
           <div className={styles.productsGrid}>
             {products.map((product) => (
               <article key={product.name} className={styles.productCard}>
-                <div className={styles.productImageWrap}>
+                <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"} className={styles.productImageWrap}>
                   <Image src={product.image} alt={product.name} width={450} height={600} />
-                </div>
+                </Link>
 
                 <div className={styles.productInfo}>
                   <h3>{product.name}</h3>
@@ -151,6 +161,18 @@ export default async function Home() {
                     <span className={styles.price}>{product.price}</span>
                     {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
                   </p>
+                  {isProductCard(product) ? (
+                    <AddToCartButton
+                      className={styles.cardButton}
+                      product={{
+                        id: product.id,
+                        slug: product.slug,
+                        name: product.name,
+                        image: product.image,
+                        unitPrice: product.unitPrice,
+                      }}
+                    />
+                  ) : null}
                 </div>
               </article>
             ))}

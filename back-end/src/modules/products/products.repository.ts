@@ -5,6 +5,7 @@ import type { CreateProductInput, ListProductsInput, UpdateProductInput } from "
 function productCreateData(input: CreateProductInput): Prisma.ProductUncheckedCreateInput {
   return {
     name: input.name,
+    slug: input.slug ?? input.name.toLowerCase(),
     description: input.description,
     price: input.price,
     promotionalPrice: input.promotionalPrice,
@@ -12,6 +13,8 @@ function productCreateData(input: CreateProductInput): Prisma.ProductUncheckedCr
     imageUrl: input.imageUrl,
     active: input.active,
     featured: input.featured,
+    displayOrder: input.displayOrder,
+    stockStatus: input.stockStatus,
     categoryId: input.categoryId
   };
 }
@@ -19,6 +22,7 @@ function productCreateData(input: CreateProductInput): Prisma.ProductUncheckedCr
 function productUpdateData(input: UpdateProductInput): Prisma.ProductUncheckedUpdateInput {
   return {
     name: input.name,
+    slug: input.slug,
     description: input.description,
     price: input.price,
     promotionalPrice: input.promotionalPrice,
@@ -26,6 +30,8 @@ function productUpdateData(input: UpdateProductInput): Prisma.ProductUncheckedUp
     imageUrl: input.imageUrl,
     active: input.active,
     featured: input.featured,
+    displayOrder: input.displayOrder,
+    stockStatus: input.stockStatus,
     categoryId: input.categoryId
   };
 }
@@ -44,7 +50,7 @@ export const productsRepository = {
     return prisma.product.findMany({
       where: buildProductWhere(filters),
       include: { category: true },
-      orderBy: [{ featured: "desc" }, { createdAt: "desc" }]
+      orderBy: [{ displayOrder: "asc" }, { featured: "desc" }, { createdAt: "desc" }]
     });
   },
 
@@ -52,6 +58,13 @@ export const productsRepository = {
     return prisma.product.findFirst({
       where: { id, active: includeInactive ? undefined : true },
       include: { category: true }
+    });
+  },
+
+  findBySlug(slug: string, includeInactive = false) {
+    return prisma.product.findFirst({
+      where: { slug, active: includeInactive ? undefined : true },
+      include: { category: true, reviews: { where: { published: true }, orderBy: { createdAt: "desc" } } }
     });
   },
 

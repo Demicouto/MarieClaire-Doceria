@@ -11,6 +11,10 @@ export const productsController = {
     return response.json(await productsService.findById(request.params.id as string));
   },
 
+  async findBySlug(request: Request, response: Response) {
+    return response.json(await productsService.findBySlug(request.params.slug as string));
+  },
+
   async create(request: Request, response: Response) {
     return response.status(201).json(await productsService.create(request.body));
   },

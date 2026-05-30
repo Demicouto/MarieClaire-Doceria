@@ -29,53 +29,66 @@ async function main() {
     create: { name: "Cookies", slug: "cookies" }
   });
 
-  await prisma.product.createMany({
-    data: [
-      {
-        name: "Brownie recheado",
-        description: "Brownie artesanal com recheio cremoso.",
-        price: 8,
-        promotionalPrice: 7.2,
-        costPrice: 3.2,
-        imageUrl: "/figma/catalogo/review-1.png",
-        categoryId: brownies.id,
-        featured: true
-      },
-      {
-        name: "Brownie com gotas",
-        description: "Brownie macio com gotas de chocolate.",
-        price: 6,
-        promotionalPrice: 5.4,
-        costPrice: 2.4,
-        imageUrl: "/figma/catalogo/review-2.png",
-        categoryId: brownies.id,
-        featured: true
-      },
-      {
-        name: "Cookie recheado com nutella",
-        description: "Cookie artesanal com recheio de nutella.",
-        price: 8,
-        promotionalPrice: 7.2,
-        costPrice: 3,
-        imageUrl: "/figma/catalogo/review-3-75bce8.png",
-        categoryId: cookies.id,
-        featured: true
-      },
-      {
-        name: "Brownie tradicional",
-        description: "Brownie classico da casa.",
-        price: 5,
-        promotionalPrice: 4.5,
-        costPrice: 2,
-        imageUrl: "/figma/catalogo/review-4.png",
-        categoryId: brownies.id,
-        featured: true
-      }
-    ],
-    skipDuplicates: true
-  });
+  const productSeeds = [
+    {
+      name: "Brownie recheado",
+      slug: "brownie-recheado",
+      description: "Brownie artesanal com recheio cremoso.",
+      price: 8,
+      promotionalPrice: 7.2,
+      costPrice: 3.2,
+      imageUrl: "/figma/catalogo/review-1.png",
+      categoryId: brownies.id,
+      featured: true,
+      displayOrder: 1
+    },
+    {
+      name: "Brownie com gotas",
+      slug: "brownie-com-gotas",
+      description: "Brownie macio com gotas de chocolate.",
+      price: 6,
+      promotionalPrice: 5.4,
+      costPrice: 2.4,
+      imageUrl: "/figma/catalogo/review-2.png",
+      categoryId: brownies.id,
+      featured: true,
+      displayOrder: 2
+    },
+    {
+      name: "Cookie recheado com nutella",
+      slug: "cookie-recheado-com-nutella",
+      description: "Cookie artesanal com recheio de nutella.",
+      price: 8,
+      promotionalPrice: 7.2,
+      costPrice: 3,
+      imageUrl: "/figma/catalogo/review-3-75bce8.png",
+      categoryId: cookies.id,
+      featured: true,
+      displayOrder: 3
+    },
+    {
+      name: "Brownie tradicional",
+      slug: "brownie-tradicional",
+      description: "Brownie classico da casa.",
+      price: 5,
+      promotionalPrice: 4.5,
+      costPrice: 2,
+      imageUrl: "/figma/catalogo/review-4.png",
+      categoryId: brownies.id,
+      featured: true,
+      displayOrder: 4
+    }
+  ];
 
-  const products = await prisma.product.findMany({ take: 4 });
+  const products = await Promise.all(
+    productSeeds.map((product) =>
+      prisma.product.upsert({
+        where: { slug: product.slug },
+        update: product,
+        create: product
+      })
+    )
+  );
 
   await prisma.review.createMany({
     data: products.map((product, index) => ({
@@ -102,6 +115,43 @@ async function main() {
     ],
     skipDuplicates: true
   });
+
+  const existingSales = await prisma.sale.count();
+
+  if (existingSales === 0) {
+    const brownie = products.find((product) => product.slug === "brownie-recheado") ?? products[0];
+    const cookie = products.find((product) => product.slug === "cookie-recheado-com-nutella") ?? products[1];
+
+    await prisma.sale.create({
+      data: {
+        customerName: "Cliente exemplo",
+        customerPhone: "81999999999",
+        totalAmount: 22.4,
+        totalCost: 9.4,
+        profit: 13,
+        status: "CONFIRMED",
+        notes: "Venda inicial criada pelo seed.",
+        items: {
+          create: [
+            {
+              productId: brownie.id,
+              quantity: 2,
+              unitPrice: 7.2,
+              unitCost: 3.2,
+              subtotal: 14.4
+            },
+            {
+              productId: cookie.id,
+              quantity: 1,
+              unitPrice: 8,
+              unitCost: 3,
+              subtotal: 8
+            }
+          ]
+        }
+      }
+    });
+  }
 
   console.log(`Seed finalizado. Admin: ${admin.email} / Admin@12345`);
 }

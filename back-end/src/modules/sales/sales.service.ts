@@ -45,6 +45,8 @@ export const salesService = {
     return salesRepository.create({
       customerName: input.customerName,
       customerPhone: input.customerPhone,
+      status: input.status,
+      notes: input.notes,
       soldAt: input.soldAt,
       ...totals,
       items

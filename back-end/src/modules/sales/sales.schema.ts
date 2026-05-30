@@ -11,6 +11,8 @@ export const createSaleSchema = z.object({
   body: z.object({
     customerName: z.string().min(2).max(120).optional(),
     customerPhone: z.string().min(8).max(30).optional(),
+    status: z.enum(["PENDING", "CONFIRMED", "DELIVERED", "CANCELED"]).optional(),
+    notes: z.string().max(1000).optional(),
     soldAt: z.coerce.date().optional(),
     items: z.array(saleItemSchema).min(1)
   })

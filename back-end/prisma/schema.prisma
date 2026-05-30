@@ -12,6 +12,19 @@ enum Role {
   ADMIN
 }
 
+enum StockStatus {
+  AVAILABLE
+  LIMITED
+  UNAVAILABLE
+}
+
+enum SaleStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELED
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -34,6 +47,7 @@ model Category {
 model Product {
   id               String     @id @default(uuid())
   name             String     @unique
+  slug             String     @unique
   description      String?
   price            Decimal    @db.Decimal(10, 2)
   promotionalPrice Decimal?   @db.Decimal(10, 2)
@@ -41,6 +55,8 @@ model Product {
   imageUrl         String?
   active           Boolean    @default(true)
   featured         Boolean    @default(false)
+  displayOrder     Int        @default(0)
+  stockStatus      StockStatus @default(AVAILABLE)
   categoryId       String?
   category         Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   reviews          Review[]
@@ -50,6 +66,7 @@ model Product {
 
   @@index([active])
   @@index([featured])
+  @@index([slug])
 }
 
 model Review {
@@ -86,6 +103,8 @@ model Sale {
   totalAmount   Decimal    @db.Decimal(10, 2)
   totalCost     Decimal    @db.Decimal(10, 2)
   profit        Decimal    @db.Decimal(10, 2)
+  status        SaleStatus @default(CONFIRMED)
+  notes         String?
   items         SaleItem[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt

@@ -1,0 +1,125 @@
+.page {
+  background: #ebe2d2;
+  padding: 40px var(--page-x) 70px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-family: "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--brand-red);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(280px, 560px) minmax(280px, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.imageWrap {
+  background: #f5f1e9;
+  overflow: hidden;
+}
+
+.imageWrap img {
+  width: 100%;
+  height: min(72vh, 720px);
+  object-fit: cover;
+}
+
+.info {
+  max-width: 620px;
+}
+
+.category {
+  margin: 0 0 10px;
+  font-family: "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+}
+
+.info h1 {
+  margin: 0;
+  font-family: "Alegreya SC", serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+  color: var(--brand-brown);
+}
+
+.description {
+  margin: 22px 0 0;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 28px 0 0;
+}
+
+.priceLine strong {
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 34px;
+  color: #d63a2f;
+}
+
+.priceLine span {
+  color: #a49274;
+  text-decoration: line-through;
+}
+
+.stock {
+  margin: 12px 0 0;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.addButton {
+  margin-top: 28px;
+  border: 0;
+  background: var(--brand-red);
+  color: #fff;
+  min-height: 48px;
+  padding: 0 28px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reviews {
+  margin-top: 56px;
+}
+
+.reviews h2 {
+  font-family: "Alegreya SC", serif;
+  font-size: 42px;
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.reviewGrid article {
+  background: #f5f1e9;
+  padding: 18px;
+}
+
+.reviewGrid span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #8d7656;
+}
+
+@media (max-width: 900px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+}

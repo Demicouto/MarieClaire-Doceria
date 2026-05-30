@@ -9,9 +9,11 @@ export type ApiCategory = {
 export type ApiProduct = {
   id: string;
   name: string;
+  slug: string;
   description?: string | null;
   price: string | number;
   promotionalPrice?: string | number | null;
+  stockStatus?: "AVAILABLE" | "LIMITED" | "UNAVAILABLE";
   imageUrl?: string | null;
   category?: ApiCategory | null;
 };
@@ -44,6 +46,32 @@ export async function apiFetch<T>(path: string, fallback: T): Promise<T> {
   } catch {
     return fallback;
   }
+}
+
+export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers ?? {}),
+    },
+  });
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(data?.message ?? "Nao foi possivel concluir a operacao.");
+  }
+
+  return data as T;
+}
+
+export function authHeaders(): Record<string, string> {
+  if (typeof window === "undefined") {
+    return {};
+  }
+
+  const token = localStorage.getItem("marieclaire.token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 export function formatCurrency(value: string | number | null | undefined) {

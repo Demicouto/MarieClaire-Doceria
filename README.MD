@@ -1,210 +1,133 @@
-# 📌 Marie  Claire
+# Marie Claire Doceria
 
-> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa.
+Sistema full-stack para doceria com vitrine publica, carrinho por WhatsApp, painel administrativo, API Node/Express e PostgreSQL.
 
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
-![Next.js](https://img.shields.io/badge/Next.js-16+-black?logo=next.js)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-336791?logo=postgresql)
-![License](https://img.shields.io/badge/License-MIT-white)
+## Estrutura
 
----
-
-## 📋 Índice
-
-- [Sobre](#-sobre)
-- [Funcionalidades](#-funcionalidades)
-- [Atores do Sistema](#-atores-do-sistema)
-- [Arquitetura](#-arquitetura)
-- [Tecnologias](#-tecnologias)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Como Começar](#-como-começar)
-- [Requisitos](#-requisitos)
-- [Configuração](#-configuração)
-
----
-
-## 📖 Sobre
-
-**Marie Claire** é uma solução completa para docerias que combina:
-
-- **Painel Administrativo**: Gestão total de ingredientes, vendas e métricas
-- **Catálogo Digital**: Vitrine pública para clientes visualizarem e encomendarem produtos
-- **Dashboard de Métricas**: Análise de desempenho, lucro e custos operacionais
-
----
-
-## 🚀 Funcionalidades
-
-### 📦 Gestão de Estoque e Insumos
-- Cadastro e controle de ingredientes
-- Monitoramento de custo unitário
-- Acompanhamento da disponibilidade de insumos
-
-### 💰 Controle de Vendas
-- Registro detalhado de todas as transações
-- Histórico completo de vendas realizadas
-- Cruzamento de dados de vendas com custos de ingredientes
-
-### 🛍️ Catálogo Público
-- Adição e atualização de novos produtos
-- Vitrine digital com fotos e descrições
-- Área institucional (Nossa História, Essência, Quem Somos)
-- Exibição de avaliações de clientes
-- Políticas da loja (Contato, Troca e Devoluções)
-- Integração de pedidos direto via WhatsApp
-
-### 📊 Dashboard e Métricas
-- Visão geral do desempenho do negócio
-- Gráficos e indicadores de vendas
-- Análise de lucro e custos operacionais
-
----
-
-## 🎯 Objetivos
-
-| Objetivo | Descrição |
-|----------|-----------|
-| **Gerenciar Ingredientes** | Controle absoluto sobre custos e disponibilidade de insumos |
-| **Registrar Vendas** | Fluxo de caixa documentado de forma segura e acessível |
-| **Visualizar Métricas** | Dashboard inteligente para embasar decisões de negócio |
-| **Publicar Catálogo** | Facilitar contato com clientes e viabilizar encomendas |
-
----
-
-## 👥 Atores do Sistema
-
-### 1. Administradora (Gerenciadora)
--  Acesso administrativo completo e protegido
--  Gerencia estoque de ingredientes
--  Atualiza catálogo de produtos
--  Registra e analisa histórico de vendas
--  Acesso exclusivo ao dashboard de métricas
-
-### 2. Cliente (Consumidor)
--  Acesso público focado na experiência de compra
--  Navega pelo catálogo de doces
--  Conhece a essência/história da marca
--  Consulta políticas de devolução e contato
--  Realiza encomendas via WhatsApp
-
----
-
-## 🏗️ Arquitetura
-
+```text
+MarieClaire-Doceria/
+  Docs/
+  front-end/
+  back-end/
+  docker-compose.yml
 ```
-┌─────────────────────────────────────────┐
-│         CLIENTE (Browser)               │
-├─────────────────────────────────────────┤
-│     FRONTEND (Next.js + React)          │
-│  ├─ SSR (SEO otimizado)                 │
-│  └─ Client-Side (Interatividade)        │
-├─────────────────────────────────────────┤
-│      BACKEND (???)                      │
-│                                         │
-├─────────────────────────────────────────┤
-│   BANCO DE DADOS (PostgreSQL)           │
-│  └─ Dados Relacionais                   │
-└─────────────────────────────────────────┘
-```
----
 
-## 🎨 Design (Figma)
+## Stack
 
-O layout e a identidade visual do projeto foram planejados no Figma.
+- Frontend: Next.js 16, React 19, TypeScript e CSS Modules.
+- Backend: Node.js, Express, TypeScript, Zod, JWT e bcryptjs.
+- Banco: PostgreSQL com Prisma ORM.
+- Testes: Vitest e Supertest.
 
-🔗 Acesse o protótipo:
-https://www.figma.com/design/0tXtxwWath1zM6sR7BZ160/Marie-Claire---Doceria---Design?node-id=0-1&t=Qq8fRH3FlZGYRYQw-1
+## Rodar Localmente
 
-- Telas do catálogo e contato
-- Componentes reutilizáveis (Header, Footer, Cards)
-- Sistema de cores e tipografia
-- Estrutura das páginas públicas e administrativas
-
-## 🛠️ Tecnologias
-
-### Frontend
-- **Next.js 16+** - Framework React com SSR/SSG
-- **React** - Biblioteca de UI
-- **CSS** - Estilização
-
-### Backend
-- ???
-
-### Banco de Dados
-- **PostgreSQL** - Banco de dados relacional
-
----
-
-## 📁 Estrutura do Projeto
-```bash
-marie-claire/
-│
-├── src/
-│   ├── app/               
-│   │   ├── (admin)/       
-│   │   └── (public)/      
-│   │ 
-│   ├── components/         
-│   ├── lib/          
-│   ├── services/      
-│   └── styles/             
-│
-├── docs/
-└── README.md
-```
----
-
-## ⚙️ Como Começar
-
-### Requisitos
-
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **npm** 9+ ou **yarn**
-- **PostgreSQL** 15+ ([Download](https://www.postgresql.org/))
-- **Git** ([Download](https://git-scm.com/))
-
-### Configuração
-
-#### 1️⃣ Clonar o repositório
+Suba o banco:
 
 ```bash
-git clone https://github.com/demicouto/MarieClaire-Doceria.git
-cd marie-claire
+docker compose up -d
 ```
 
-#### 2️⃣ Instalar dependências
+Backend:
 
 ```bash
+cd back-end
 npm install
+copy .env.example .env
+npm run db:setup
+npm run dev
 ```
 
-#### 3️⃣ Configurar banco de dados
+Frontend:
 
-Crie um banco de dados PostgreSQL:
+```bash
+cd front-end
+npm install
+copy .env.example .env.local
+npm run dev
+```
 
+URLs:
 
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:3333`
+- Healthcheck: `http://localhost:3333/health`
 
+Admin criado pelo seed:
 
-## 🤝 Contribuindo
+- Email: `admin@marieclaire.local`
+- Senha: `Admin@12345`
 
-Contribuições são bem-vindas! Por favor:
+## Scripts Uteis
 
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
+Backend:
 
----
+```bash
+npm run db:setup
+npm run db:seed
+npm run db:reset
+npm run lint
+npm test
+```
 
-## 📄 Licença
+Frontend:
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+```bash
+npm run lint
+npm run build
+```
 
----
+## Funcionalidades
 
-## 👨‍💼 Suporte
+- Catalogo com busca e filtro por categoria.
+- Detalhe de produto em `/produto/[slug]`.
+- Carrinho local em `/carrinho`.
+- Finalizacao por WhatsApp.
+- Login/cadastro com API.
+- Perfil em `/perfil`.
+- Painel admin inicial em `/admin`.
+- Admin gerencia categorias, produtos, ingredientes e vendas.
+- Dashboard admin com receita, lucro, vendas e produtos.
 
-Para dúvidas ou problemas, entre em contato ou abra uma issue no repositório.
+## Rotas da API
 
-**Em desenvolvimento com ❤️ para Marie Claire Doceria**
+Publicas:
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/categories`
+- `GET /api/v1/products`
+- `GET /api/v1/products/:id`
+- `GET /api/v1/products/slug/:slug`
+- `GET /api/v1/reviews`
+
+Admin:
+
+- `POST/PATCH/DELETE /api/v1/admin/products`
+- `POST/PATCH/DELETE /api/v1/admin/categories`
+- `GET/POST/PATCH/DELETE /api/v1/admin/ingredients`
+- `GET/POST /api/v1/admin/sales`
+- `GET /api/v1/admin/dashboard/summary`
+
+## Conferir no DBeaver
+
+Listar tabelas:
+
+```sql
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE'
+ORDER BY table_name;
+```
+
+Contar registros:
+
+```sql
+SELECT 'User' AS tabela, COUNT(*) FROM "User"
+UNION ALL SELECT 'Category', COUNT(*) FROM "Category"
+UNION ALL SELECT 'Product', COUNT(*) FROM "Product"
+UNION ALL SELECT 'Review', COUNT(*) FROM "Review"
+UNION ALL SELECT 'Ingredient', COUNT(*) FROM "Ingredient"
+UNION ALL SELECT 'Sale', COUNT(*) FROM "Sale"
+UNION ALL SELECT 'SaleItem', COUNT(*) FROM "SaleItem";
+```

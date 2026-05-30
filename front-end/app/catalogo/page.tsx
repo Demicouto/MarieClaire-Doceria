@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import AddToCartButton from "../components/AddToCartButton";
 import styles from "./catalogo.module.css";
-import { apiFetch, formatCurrency, formatDate, type ApiProduct, type ApiReview } from "@/lib/api";
+import { apiFetch, formatCurrency, formatDate, type ApiCategory, type ApiProduct, type ApiReview } from "@/lib/api";
 
 const fallbackProducts = [
   {
@@ -29,23 +31,17 @@ const fallbackProducts = [
     oldPrice: "R$ 5,55",
     image: "/figma/catalogo/review-4.png",
   },
-  {
-    name: "Brownie tradicional",
-    price: "R$ 5.00",
-    oldPrice: "R$ 5,55",
-    image: "/figma/catalogo/review-1.png",
-  },
 ];
 
 const fallbackReviews = [
   {
-    quote: "Simplesmente perfeito! O melhor\nbrownie que comemos na\nfaculdade",
+    quote: "Simplesmente perfeito! O melhor brownie que comemos na faculdade",
     product: "Brownie Tradicional",
     date: "27/04/2026",
     image: "/figma/catalogo/review-1.png",
   },
   {
-    quote: "Tudo da Marie Claire é perfeito. Vai\ncomer doce/açúcar? na boa,\ncoma algo que presta.",
+    quote: "Tudo da Marie Claire e perfeito. Vai comer doce/acucar? na boa, coma algo que presta.",
     product: "Brownie Recheado",
     date: "28/04/2026",
     image: "/figma/catalogo/review-2.png",
@@ -57,7 +53,7 @@ const fallbackReviews = [
     image: "/figma/catalogo/review-3-75bce8.png",
   },
   {
-    quote: "Maravilhoso…\nO melhor brownie que já provei",
+    quote: "Maravilhoso. O melhor brownie que ja provei",
     product: "Brownie Tradicional",
     date: "12/04/2026",
     image: "/figma/catalogo/review-4.png",
@@ -69,11 +65,20 @@ function mapProduct(product: ApiProduct) {
 
   return {
     id: product.id,
+    slug: product.slug,
     name: product.name,
     price: formatCurrency(hasPromotion ? product.promotionalPrice : product.price),
     oldPrice: hasPromotion ? formatCurrency(product.price) : "",
     image: product.imageUrl || "/figma/catalogo/review-1.png",
+    unitPrice: Number(hasPromotion ? product.promotionalPrice : product.price),
   };
+}
+
+type ProductCard = ReturnType<typeof mapProduct>;
+type FallbackProduct = (typeof fallbackProducts)[number];
+
+function isProductCard(product: ProductCard | FallbackProduct): product is ProductCard {
+  return "id" in product && typeof product.id === "string";
 }
 
 function mapReview(review: ApiReview) {
@@ -86,12 +91,26 @@ function mapReview(review: ApiReview) {
   };
 }
 
-export default async function CatalogoPage() {
-  const [apiProducts, apiReviews] = await Promise.all([
-    apiFetch<ApiProduct[]>("/products", []),
+type CatalogoPageProps = {
+  searchParams: Promise<{
+    search?: string;
+    category?: string;
+  }>;
+};
+
+export default async function CatalogoPage({ searchParams }: CatalogoPageProps) {
+  const params = await searchParams;
+  const query = new URLSearchParams();
+
+  if (params.search) query.set("search", params.search);
+  if (params.category) query.set("category", params.category);
+
+  const [apiProducts, apiReviews, categories] = await Promise.all([
+    apiFetch<ApiProduct[]>(`/products${query.toString() ? `?${query.toString()}` : ""}`, []),
     apiFetch<ApiReview[]>("/reviews", []),
+    apiFetch<ApiCategory[]>("/categories", []),
   ]);
-  const products = apiProducts.length ? apiProducts.map(mapProduct) : fallbackProducts;
+  const products: Array<ProductCard | FallbackProduct> = apiProducts.length ? apiProducts.map(mapProduct) : fallbackProducts;
   const reviews = apiReviews.length ? apiReviews.map(mapReview) : fallbackReviews;
 
   return (
@@ -99,18 +118,45 @@ export default async function CatalogoPage() {
       <Header />
       <main className={styles.catalogoPage}>
         <section className={styles.catalogSection}>
-          <h1 className={styles.catalogTitle}>Catálogo</h1>
+          <h1 className={styles.catalogTitle}>Catalogo</h1>
+
+          <div className={styles.filters}>
+            <Link className={!params.category ? styles.activeFilter : ""} href="/catalogo">
+              Todos
+            </Link>
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                className={params.category === category.slug ? styles.activeFilter : ""}
+                href={`/catalogo?category=${category.slug}`}
+              >
+                {category.name}
+              </Link>
+            ))}
+            {params.search ? <span>Busca: {params.search}</span> : null}
+          </div>
 
           <div className={styles.productViewport}>
             <div className={styles.productTrack}>
               {products.map((product, index) => (
                 <article key={`${product.name}-${index}`} className={styles.productCard}>
                   <div className={styles.productImageWrap}>
-                    <Image src={product.image} alt={product.name} width={450} height={600} />
+                    <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"}>
+                      <Image src={product.image} alt={product.name} width={450} height={600} />
+                    </Link>
                     <span className={styles.discountBadge}>-10%</span>
-                    <button className={styles.addButton} type="button">
-                      Adicionar ao carrinho
-                    </button>
+                    {isProductCard(product) ? (
+                      <AddToCartButton
+                        className={styles.addButton}
+                        product={{
+                          id: product.id,
+                          slug: product.slug,
+                          name: product.name,
+                          image: product.image,
+                          unitPrice: product.unitPrice,
+                        }}
+                      />
+                    ) : null}
                   </div>
 
                   <div className={styles.productInfo}>
@@ -124,13 +170,17 @@ export default async function CatalogoPage() {
               ))}
             </div>
           </div>
+
+          {!apiProducts.length && (params.search || params.category) ? (
+            <p className={styles.emptyState}>Nenhum produto encontrado para esse filtro.</p>
+          ) : null}
         </section>
 
         <section className={styles.reviewsSection}>
           <header className={styles.reviewsHeader}>
-            <h2>Deixe os clientes falarem por nós</h2>
+            <h2>Deixe os clientes falarem por nos</h2>
             <p>
-              de 872 avaliações <span aria-hidden="true">★</span>
+              de {reviews.length} avaliacoes <span aria-hidden="true">*</span>
             </p>
           </header>
 

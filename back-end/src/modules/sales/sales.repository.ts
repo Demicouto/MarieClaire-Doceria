@@ -7,6 +7,8 @@ type CreateSaleData = {
   totalAmount: number;
   totalCost: number;
   profit: number;
+  status?: "PENDING" | "CONFIRMED" | "DELIVERED" | "CANCELED";
+  notes?: string;
   items: Array<{
     productId: string;
     quantity: number;
@@ -41,6 +43,8 @@ export const salesRepository = {
         totalAmount: data.totalAmount,
         totalCost: data.totalCost,
         profit: data.profit,
+        status: data.status,
+        notes: data.notes,
         items: {
           create: data.items
         }

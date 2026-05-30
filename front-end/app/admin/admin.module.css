@@ -1,0 +1,119 @@
+.page {
+  background: #ebe2d2;
+  padding: 48px var(--page-x) 72px;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: "Alegreya SC", serif;
+  font-size: 58px;
+}
+
+.header p,
+.message,
+.notice,
+.panel {
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.notice,
+.panel,
+.metrics article {
+  background: #f5f1e9;
+  border: 1px solid rgba(110, 82, 38, 0.16);
+}
+
+.notice {
+  max-width: 460px;
+  margin-top: 24px;
+  padding: 22px;
+}
+
+.notice a,
+.panel button {
+  border: 0;
+  background: var(--brand-red);
+  color: #fff;
+  padding: 10px 14px;
+  font-family: "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.metrics {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.metrics article {
+  padding: 18px;
+}
+
+.metrics span {
+  display: block;
+  text-transform: uppercase;
+}
+
+.metrics strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 28px;
+  color: var(--brand-red);
+}
+
+.grid,
+.lists {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+}
+
+.panel input,
+.panel textarea,
+.panel select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgba(110, 82, 38, 0.24);
+  background: #fff;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.panel textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.checkbox input {
+  width: auto;
+  min-height: auto;
+  margin: 0;
+}
+
+.lists p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid rgba(110, 82, 38, 0.14);
+  padding-top: 10px;
+}
