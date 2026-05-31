@@ -8,5 +8,13 @@ export const salesController = {
 
   async create(request: Request, response: Response) {
     return response.status(201).json(await salesService.create(request.body));
+  },
+
+  async checkout(request: Request, response: Response) {
+    return response.status(201).json(await salesService.checkout(request.user!.id, request.body));
+  },
+
+  async mine(request: Request, response: Response) {
+    return response.json(await salesService.listByUser(request.user!.id));
   }
 };

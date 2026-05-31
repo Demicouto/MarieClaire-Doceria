@@ -1,5 +1,19 @@
 import { prisma } from "../../database/prisma.js";
 
+const publicUserSelect = {
+  id: true,
+  email: true,
+  name: true,
+  phone: true,
+  birthday: true,
+  favorite: true,
+  notes: true,
+  newsletter: true,
+  whatsapp: true,
+  role: true,
+  createdAt: true
+} as const;
+
 export const usersRepository = {
   findByEmail(email: string) {
     return prisma.user.findUnique({ where: { email } });
@@ -8,7 +22,7 @@ export const usersRepository = {
   findById(id: string) {
     return prisma.user.findUnique({
       where: { id },
-      select: { id: true, email: true, name: true, role: true, createdAt: true }
+      select: publicUserSelect
     });
   },
 
@@ -20,7 +34,26 @@ export const usersRepository = {
         name: data.name,
         role: "CUSTOMER"
       },
-      select: { id: true, email: true, name: true, role: true, createdAt: true }
+      select: publicUserSelect
+    });
+  },
+
+  updateProfile(
+    id: string,
+    data: {
+      name?: string | null;
+      phone?: string | null;
+      birthday?: Date | null;
+      favorite?: string | null;
+      notes?: string | null;
+      newsletter?: boolean;
+      whatsapp?: boolean;
+    }
+  ) {
+    return prisma.user.update({
+      where: { id },
+      data,
+      select: publicUserSelect
     });
   }
 };

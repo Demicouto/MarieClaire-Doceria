@@ -1,6 +1,7 @@
 import { prisma } from "../../database/prisma.js";
 
 type CreateSaleData = {
+  userId?: string;
   customerName?: string;
   customerPhone?: string;
   soldAt?: Date;
@@ -37,6 +38,7 @@ export const salesRepository = {
   create(data: CreateSaleData) {
     return prisma.sale.create({
       data: {
+        userId: data.userId,
         customerName: data.customerName,
         customerPhone: data.customerPhone,
         soldAt: data.soldAt,
@@ -58,6 +60,22 @@ export const salesRepository = {
           }
         }
       }
+    });
+  },
+
+  listByUser(userId: string) {
+    return prisma.sale.findMany({
+      where: { userId },
+      include: {
+        items: {
+          include: {
+            product: {
+              select: { id: true, name: true, slug: true, imageUrl: true }
+            }
+          }
+        }
+      },
+      orderBy: { soldAt: "desc" }
     });
   }
 };

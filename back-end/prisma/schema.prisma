@@ -30,7 +30,14 @@ model User {
   email        String   @unique
   passwordHash String
   name         String?
+  phone        String?
+  birthday     DateTime?
+  favorite     String?
+  notes        String?
+  newsletter   Boolean  @default(true)
+  whatsapp     Boolean  @default(false)
   role         Role     @default(CUSTOMER)
+  sales        Sale[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
@@ -97,6 +104,8 @@ model Ingredient {
 
 model Sale {
   id            String     @id @default(uuid())
+  userId        String?
+  user          User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
   customerName  String?
   customerPhone String?
   soldAt        DateTime   @default(now())
@@ -110,6 +119,7 @@ model Sale {
   updatedAt     DateTime   @updatedAt
 
   @@index([soldAt])
+  @@index([userId])
 }
 
 model SaleItem {

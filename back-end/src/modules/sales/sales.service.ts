@@ -1,7 +1,7 @@
 import { prisma } from "../../database/prisma.js";
 import { AppError } from "../../shared/errors/AppError.js";
 import { salesRepository } from "./sales.repository.js";
-import type { CreateSaleInput, SaleItemInput } from "./sales.schema.js";
+import type { CheckoutSaleInput, CreateSaleInput, SaleItemInput } from "./sales.schema.js";
 import { calculateSaleTotals } from "./sales.utils.js";
 
 export const salesService = {
@@ -9,7 +9,25 @@ export const salesService = {
     return salesRepository.list();
   },
 
+  listByUser(userId: string) {
+    return salesRepository.listByUser(userId);
+  },
+
   async create(input: CreateSaleInput) {
+    return this.createWithUser(input);
+  },
+
+  async checkout(userId: string, input: CheckoutSaleInput) {
+    return this.createWithUser({
+      customerName: input.customerName ?? undefined,
+      customerPhone: input.customerPhone ?? undefined,
+      notes: input.notes ?? undefined,
+      status: "PENDING",
+      items: input.items
+    }, userId);
+  },
+
+  async createWithUser(input: CreateSaleInput, userId?: string) {
     const productIds = input.items.map((item) => item.productId);
     const products = await prisma.product.findMany({
       where: { id: { in: productIds }, active: true },
@@ -43,6 +61,7 @@ export const salesService = {
     const totals = calculateSaleTotals(items);
 
     return salesRepository.create({
+      userId,
       customerName: input.customerName,
       customerPhone: input.customerPhone,
       status: input.status,

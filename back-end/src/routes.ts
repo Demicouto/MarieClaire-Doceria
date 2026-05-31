@@ -5,7 +5,7 @@ import { adminDashboardRoutes } from "./modules/dashboard/dashboard.routes.js";
 import { adminIngredientsRoutes } from "./modules/ingredients/ingredients.routes.js";
 import { adminProductsRoutes, productsRoutes } from "./modules/products/products.routes.js";
 import { adminReviewsRoutes, reviewsRoutes } from "./modules/reviews/reviews.routes.js";
-import { adminSalesRoutes } from "./modules/sales/sales.routes.js";
+import { adminSalesRoutes, salesRoutes } from "./modules/sales/sales.routes.js";
 
 export const routes = Router();
 
@@ -13,6 +13,7 @@ routes.use("/auth", authRoutes);
 routes.use("/categories", categoriesRoutes);
 routes.use("/products", productsRoutes);
 routes.use("/reviews", reviewsRoutes);
+routes.use("/sales", salesRoutes);
 
 routes.use("/admin/categories", adminCategoriesRoutes);
 routes.use("/admin/dashboard", adminDashboardRoutes);
