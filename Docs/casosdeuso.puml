@@ -1,38 +1,68 @@
 @startuml
 left to right direction
-actor Usuario
-actor Administrador
-rectangle Sistema {
-Usuario --> (Acessar Home)
-Usuario --> (Ver Catálogo)
-Usuario --> (Visualizar Produtos)
-Usuario --> (Login)
-Usuario --> (Cadastro)
-Usuario --> (Ver Quem Somos)
-Usuario --> (Ver Política de Privacidade)
-Usuario --> (Contato com Administrador)
-(Ver Catálogo) --> (Visualizar Produtos)
-(Visualizar Produtos)
 
-Administrador --> (Acessar Home)
-Administrador --> (Ver Catálogo)
-Administrador --> (Visualizar Produtos)
-Administrador --> (Login)
-Administrador --> (Cadastro)
-Administrador --> (Ver Quem Somos)
-Administrador --> (Ver Política de Privacidade)
-Administrador --> (Contato com Administrador)
-Administrador --> (Acessar Dashboard Admin)
-Administrador --> (Atualizar Catálogo)
+actor Visitante
+actor "Cliente autenticado" as Cliente
+actor Administradora
 
-Administrador --> (Gerenciar Ingredientes)
-Administrador --> (Registrar Venda)
-Administrador --> (Visualizar Dashboard)
-Administrador --> (Consultar Histórico de Vendas)
+Cliente --|> Visitante
+Administradora --|> Cliente
 
-(Gerenciar Ingredientes) --> (Criar Ingrediente)
-(Gerenciar Ingredientes) --> (Editar Ingrediente)
-(Gerenciar Ingredientes) --> (Deletar Ingrediente)
-(Visualizar Dashboard) --> (Ver Gráficos)
+rectangle "Marie Claire Doceria" {
+  Visitante --> (Acessar Home)
+  Visitante --> (Ver Catalogo)
+  Visitante --> (Buscar Produto)
+  Visitante --> (Visualizar Produto)
+  Visitante --> (Ver Nossa Historia)
+  Visitante --> (Ver Contato)
+  Visitante --> (Criar Cadastro)
+  Visitante --> (Fazer Login)
+  Visitante --> (Adicionar Produto ao Carrinho)
+  Visitante --> (Editar Carrinho)
+
+  Cliente --> (Ver Perfil)
+  Cliente --> (Atualizar Perfil)
+  Cliente --> (Finalizar Pedido pelo WhatsApp)
+  Cliente --> (Consultar Meus Pedidos)
+
+  Administradora --> (Acessar Dashboard Provisorio)
+  Administradora --> (Gerenciar Produtos)
+  Administradora --> (Gerenciar Ingredientes e Estoque)
+  Administradora --> (Gerenciar Pedidos)
+  Administradora --> (Visualizar Relatorios de Vendas)
+
+  (Ver Catalogo) ..> (Buscar Produto) : <<include>>
+  (Ver Catalogo) ..> (Visualizar Produto) : <<extend>>
+
+  (Editar Carrinho) ..> (Alterar Quantidade) : <<include>>
+  (Editar Carrinho) ..> (Remover Produto do Carrinho) : <<include>>
+
+  (Finalizar Pedido pelo WhatsApp) ..> (Fazer Login) : <<include>>
+  (Finalizar Pedido pelo WhatsApp) ..> (Registrar Checkout) : <<include>>
+  (Finalizar Pedido pelo WhatsApp) ..> (Abrir WhatsApp com Pedido) : <<include>>
+
+  (Gerenciar Produtos) ..> (Cadastrar Produto) : <<include>>
+  (Gerenciar Produtos) ..> (Editar Produto) : <<include>>
+  (Gerenciar Produtos) ..> (Desativar Produto) : <<include>>
+
+  (Gerenciar Ingredientes e Estoque) ..> (Cadastrar Ingrediente) : <<include>>
+  (Gerenciar Ingredientes e Estoque) ..> (Atualizar Estoque) : <<include>>
+  (Gerenciar Ingredientes e Estoque) ..> (Consultar Insumos em Baixa) : <<include>>
+
+  (Gerenciar Pedidos) ..> (Visualizar Pedidos) : <<include>>
+  (Gerenciar Pedidos) ..> (Atualizar Status do Pedido) : <<include>>
+
+  (Visualizar Relatorios de Vendas) ..> (Consultar Faturamento) : <<include>>
+  (Visualizar Relatorios de Vendas) ..> (Consultar Produtos Mais Vendidos) : <<include>>
 }
+
+note right of (Acessar Dashboard Provisorio)
+  Rota mantida para implementacao futura.
+end note
+
+note bottom of Administradora
+  Os casos de gerenciamento representam funcionalidades
+  planejadas para a area administrativa.
+end note
+
 @enduml

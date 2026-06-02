@@ -1,210 +1,390 @@
-# 📌 Marie  Claire
+# Marie Claire Doceria
 
-> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa.
+> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa para finalização de pedidos pelo whatsapp.
 
 ![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
 ![Next.js](https://img.shields.io/badge/Next.js-16+-black?logo=next.js)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-336791?logo=postgresql)
-![License](https://img.shields.io/badge/License-MIT-white)
 
 ---
 
-## 📋 Índice
+## Indice
 
-- [Sobre](#-sobre)
-- [Funcionalidades](#-funcionalidades)
-- [Atores do Sistema](#-atores-do-sistema)
-- [Arquitetura](#-arquitetura)
-- [Tecnologias](#-tecnologias)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Como Começar](#-como-começar)
-- [Requisitos](#-requisitos)
-- [Configuração](#-configuração)
-
----
-
-## 📖 Sobre
-
-**Marie Claire** é uma solução completa para docerias que combina:
-
-- **Painel Administrativo**: Gestão total de ingredientes, vendas e métricas
-- **Catálogo Digital**: Vitrine pública para clientes visualizarem e encomendarem produtos
-- **Dashboard de Métricas**: Análise de desempenho, lucro e custos operacionais
+- [Sobre](#sobre)
+- [Funcionalidades](#funcionalidades)
+- [Escopo Atual](#escopo-atual)
+- [Atores do Sistema](#atores-do-sistema)
+- [Arquitetura](#arquitetura)
+- [Design](#design)
+- [Tecnologias](#tecnologias)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Como Comecar](#como-comecar)
+- [Rotas da API](#rotas-da-api)
+- [Documentacao](#documentacao)
+- [Contribuindo](#contribuindo)
 
 ---
 
-## 🚀 Funcionalidades
+## Sobre
 
-### 📦 Gestão de Estoque e Insumos
-- Cadastro e controle de ingredientes
-- Monitoramento de custo unitário
-- Acompanhamento da disponibilidade de insumos
+**Marie Claire Doceria** e uma aplicacao full-stack para apresentar produtos de uma doceria e facilitar encomendas. O cliente pode navegar pelo catalogo, pesquisar produtos, adicionar itens ao carrinho e iniciar o pedido pelo WhatsApp.
 
-### 💰 Controle de Vendas
-- Registro detalhado de todas as transações
-- Histórico completo de vendas realizadas
-- Cruzamento de dados de vendas com custos de ingredientes
-
-### 🛍️ Catálogo Público
-- Adição e atualização de novos produtos
-- Vitrine digital com fotos e descrições
-- Área institucional (Nossa História, Essência, Quem Somos)
-- Exibição de avaliações de clientes
-- Políticas da loja (Contato, Troca e Devoluções)
-- Integração de pedidos direto via WhatsApp
-
-### 📊 Dashboard e Métricas
-- Visão geral do desempenho do negócio
-- Gráficos e indicadores de vendas
-- Análise de lucro e custos operacionais
+O projeto tambem possui base administrativa no back-end, mas as funcionalidades completas de dashboard, ingredientes, metricas e operacoes internas foram adiadas para uma etapa futura. No front-end, a rota administrativa deve permanecer como tela provisoria.
 
 ---
 
-## 🎯 Objetivos
+## Funcionalidades
 
-| Objetivo | Descrição |
-|----------|-----------|
-| **Gerenciar Ingredientes** | Controle absoluto sobre custos e disponibilidade de insumos |
-| **Registrar Vendas** | Fluxo de caixa documentado de forma segura e acessível |
-| **Visualizar Métricas** | Dashboard inteligente para embasar decisões de negócio |
-| **Publicar Catálogo** | Facilitar contato com clientes e viabilizar encomendas |
+### Autenticacao
+
+- Cadastro de cliente.
+- Login com JWT.
+- Recuperacao do usuario autenticado.
+- Atualizacao de perfil.
+- Sessao armazenada no navegador.
+
+### Catalogo Publico
+
+- Listagem de produtos.
+- Busca por termo via query string.
+- Filtro por categoria.
+- Pagina de detalhe do produto.
+- Exibicao de produtos com preco, imagem, descricao e status.
+
+### Carrinho e Pedido pelo WhatsApp
+
+- Adicao de produtos ao carrinho.
+- Carrinho armazenado localmente no navegador.
+- Edicao de quantidade.
+- Remocao de itens.
+- Calculo de total estimado.
+- Registro de checkout autenticado no back-end.
+- Abertura do WhatsApp com mensagem de pedido preenchida.
+
+### Paginas Publicas
+
+- Home.
+- Catalogo.
+- Detalhe de produto.
+- Carrinho.
+- Login.
+- Cadastro.
+- Perfil.
+- Contato.
+- Nossa Historia.
+
+### Area Administrativa Provisoria
+
+- Rota administrativa preservada para evolucao futura.
 
 ---
 
-## 👥 Atores do Sistema
+## Escopo Atual
 
-### 1. Administradora (Gerenciadora)
--  Acesso administrativo completo e protegido
--  Gerencia estoque de ingredientes
--  Atualiza catálogo de produtos
--  Registra e analisa histórico de vendas
--  Acesso exclusivo ao dashboard de métricas
-
-### 2. Cliente (Consumidor)
--  Acesso público focado na experiência de compra
--  Navega pelo catálogo de doces
--  Conhece a essência/história da marca
--  Consulta políticas de devolução e contato
--  Realiza encomendas via WhatsApp
+| Status | Funcionalidade |
+| ------ | -------------- |
+| Funcional | Cadastro e login |
+| Funcional | Perfil do cliente |
+| Funcional | Catalogo com busca |
+| Funcional | Detalhe de produto |
+| Funcional | Carrinho local |
+| Funcional | Pedido pelo WhatsApp |
+| Parcial | Registro de checkout no back-end |
+| Provisorio | Dashboard/admin |
+| Adiado | Ingredientes, metricas e CRUDs administrativos completos |
 
 ---
 
-## 🏗️ Arquitetura
+## Atores do Sistema
 
+### Cliente
+
+- Acessa as paginas publicas.
+- Cria conta e faz login.
+- Navega pelo catalogo.
+- Pesquisa produtos.
+- Adiciona produtos ao carrinho.
+- Finaliza a encomenda pelo WhatsApp.
+
+### Administradora
+
+- Tera acesso a area administrativa em versoes futuras.
+- Futuramente podera gerenciar produtos, ingredientes, vendas, avaliacoes e metricas.
+- No escopo atual, a rota administrativa fica reservada como implementacao futura.
+
+---
+
+## Arquitetura
+
+```text
+Cliente / Browser
+      |
+      v
+Front-end - Next.js + React
+      |
+      | HTTP / JSON
+      v
+Back-end - Node.js + Express + TypeScript
+      |
+      | Prisma ORM
+      v
+PostgreSQL
 ```
-┌─────────────────────────────────────────┐
-│         CLIENTE (Browser)               │
-├─────────────────────────────────────────┤
-│     FRONTEND (Next.js + React)          │
-│  ├─ SSR (SEO otimizado)                 │
-│  └─ Client-Side (Interatividade)        │
-├─────────────────────────────────────────┤
-│      BACKEND (???)                      │
-│                                         │
-├─────────────────────────────────────────┤
-│   BANCO DE DADOS (PostgreSQL)           │
-│  └─ Dados Relacionais                   │
-└─────────────────────────────────────────┘
+
+### Fluxo principal de pedido
+
+```text
+Catalogo -> Adicionar ao carrinho -> Carrinho -> Checkout autenticado -> WhatsApp
 ```
----
 
-## 🎨 Design (Figma)
+## Design
 
-O layout e a identidade visual do projeto foram planejados no Figma.
+O layout e a identidade visual foram planejados no Figma.
 
-🔗 Acesse o protótipo:
+Prototipo:
+
 https://www.figma.com/design/0tXtxwWath1zM6sR7BZ160/Marie-Claire---Doceria---Design?node-id=0-1&t=Qq8fRH3FlZGYRYQw-1
 
-- Telas do catálogo e contato
-- Componentes reutilizáveis (Header, Footer, Cards)
-- Sistema de cores e tipografia
-- Estrutura das páginas públicas e administrativas
+---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
-### Frontend
-- **Next.js 16+** - Framework React com SSR/SSG
-- **React** - Biblioteca de UI
-- **CSS** - Estilização
+### Front-end
 
-### Backend
-- ???
+- Next.js 16.
+- React 19.
+- TypeScript.
+- CSS Modules.
+- API Routes externas via `fetch`.
+
+### Back-end
+
+- Node.js.
+- Express.
+- TypeScript.
+- Prisma ORM.
+- JWT.
+- bcryptjs.
 
 ### Banco de Dados
-- **PostgreSQL** - Banco de dados relacional
+
+- PostgreSQL 15.
+- Migrations com Prisma.
+- Seed para dados iniciais.
+
+### Testes
+
+- Vitest.
+- Supertest.
 
 ---
 
-## 📁 Estrutura do Projeto
-```bash
-marie-claire/
-│
-├── src/
-│   ├── app/               
-│   │   ├── (admin)/       
-│   │   └── (public)/      
-│   │ 
-│   ├── components/         
-│   ├── lib/          
-│   ├── services/      
-│   └── styles/             
-│
-├── docs/
-└── README.md
+## Estrutura do Projeto
+
+```text
+MarieClaire-Doceria/
+  Docs/
+    casosdeuso.puml
+    casosdeuso.pdf
+    diagrama-classes-backend.puml
+  back-end/
+    prisma/
+    src/
+      modules/
+        auth/
+        categories/
+        products/
+      middlewares/
+      shared/
+      app.ts
+      routes.ts
+      server.ts
+    tests/
+  front-end/
+    public/
+    src/
+      app/
+      components/
+      features/
+      lib/
+      services/
+      store/
+      styles/
+  docker-compose.yml
+  README.MD
 ```
----
 
-## ⚙️ Como Começar
+## Como Comecar
 
 ### Requisitos
 
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **npm** 9+ ou **yarn**
-- **PostgreSQL** 15+ ([Download](https://www.postgresql.org/))
-- **Git** ([Download](https://git-scm.com/))
+- Node.js 18+.
+- npm 9+.
+- Docker e Docker Compose.
+- Git.
 
-### Configuração
-
-#### 1️⃣ Clonar o repositório
+### 1. Clonar o repositorio
 
 ```bash
 git clone https://github.com/demicouto/MarieClaire-Doceria.git
-cd marie-claire
+cd MarieClaire-Doceria
 ```
 
-#### 2️⃣ Instalar dependências
+### 2. Subir o PostgreSQL
 
 ```bash
-npm install
+docker compose up -d
 ```
 
-#### 3️⃣ Configurar banco de dados
+O banco sobe com:
 
-Crie um banco de dados PostgreSQL:
+- Host: `localhost`
+- Porta: `5432`
+- Usuario: `postgres`
+- Senha: `postgres`
+- Banco: `marieclaire`
 
+### 3. Configurar o back-end
 
+Crie o arquivo `back-end/.env`:
 
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/marieclaire?schema=public"
+JWT_SECRET="??"
+JWT_EXPIRES_IN="7d"
+FRONTEND_URL="http://localhost:3000"
+PORT=3333
+```
 
-## 🤝 Contribuindo
+Instale dependencias, rode migrations e seed:
 
-Contribuições são bem-vindas! Por favor:
+```bash
+cd back-end
+npm install
+npm run db:setup
+npm run dev
+```
 
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
+Back-end:
+
+```text
+http://localhost:3333
+```
+
+Healthcheck:
+
+```text
+http://localhost:3333/health
+```
+
+### 4. Configurar o front-end
+
+Crie o arquivo `front-end/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL="http://localhost:3333/api/v1"
+NEXT_PUBLIC_WHATSAPP_NUMBER="5581997551188"
+```
+
+Instale dependencias e rode o projeto:
+
+```bash
+cd front-end
+npm install
+npm run dev
+```
+
+Front-end:
+
+```text
+http://localhost:3000
+```
+
+### Usuario admin do seed
+
+```text
+Email: admin@marieclaire.local
+Senha: Admin@12345
+```
 
 ---
 
-## 📄 Licença
+## Scripts Uteis
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+### Back-end
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm test
+npm run db:setup
+npm run db:seed
+npm run db:reset
+```
+
+### Front-end
+
+```bash
+npm run dev
+npm run build
+npm run lint
+```
 
 ---
 
-## 👨‍💼 Suporte
+## Rotas da API
 
-Para dúvidas ou problemas, entre em contato ou abra uma issue no repositório.
+A API e montada sob o prefixo configurado pela aplicacao. No uso local do front-end, o padrao esperado e:
 
-**Em desenvolvimento com ❤️ para Marie Claire Doceria**
+```text
+http://localhost:3333/api/v1
+```
+
+### Autenticacao
+
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| POST | `/auth/register` | Cadastra usuario |
+| POST | `/auth/login` | Realiza login |
+| GET | `/auth/me` | Retorna perfil autenticado |
+| PATCH | `/auth/me` | Atualiza perfil autenticado |
+
+### Catalogo
+
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| GET | `/categories` | Lista categorias |
+| GET | `/products` | Lista produtos com filtros |
+| GET | `/products/:id` | Busca produto por id |
+| GET | `/products/slug/:slug` | Busca produto por slug |
+| GET | `/reviews` | Lista avaliacoes publicadas |
+
+### Pedidos
+
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| GET | `/sales/my` | Lista pedidos do usuario autenticado |
+
+## Documentacao
+
+- Diagrama de casos de uso: `Docs/casosdeuso.puml`
+- PDF de casos de uso: `Docs/casosdeuso.pdf`
+- Diagrama de classes do back-end atual: `Docs/diagrama-classes-backend.puml`
+
+O diagrama de classes considera os modulos em uso no escopo atual: autenticacao, usuarios, catalogo, avaliacoes publicas e checkout/pedidos. Ele nao inclui o dashboard nem os CRUDs administrativos adiados.
+
+---
+
+## Contribuindo
+
+1. Faca um fork do projeto.
+2. Crie uma branch para sua alteracao.
+3. Commit suas mudancas.
+4. Envie a branch para o repositorio remoto.
+5. Abra um pull request.
+
+## Suporte
+
+Para duvidas, abra uma issue no repositorio ou entre em contato com a equipe do projeto.
