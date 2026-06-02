@@ -1,0 +1,227 @@
+@startuml
+title Marie Claire Doceria - Diagrama de classes do back-end atual
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Auth e Usuarios" {
+  class AuthController {
+    +register(request, response)
+    +login(request, response)
+    +profile(request, response)
+    +updateProfile(request, response)
+  }
+
+  class AuthService {
+    +register(input)
+    +login(input)
+    +profile(userId)
+    +updateProfile(userId, input)
+  }
+
+  class UsersRepository {
+    +findByEmail(email)
+    +findById(id)
+    +create(data)
+    +updateProfile(id, data)
+  }
+
+  class User {
+    +id: String
+    +email: String
+    +passwordHash: String
+    +name: String?
+    +phone: String?
+    +birthday: DateTime?
+    +favorite: String?
+    +notes: String?
+    +newsletter: Boolean
+    +whatsapp: Boolean
+    +role: Role
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+}
+
+package "Catalogo Publico" {
+  class CategoriesController {
+    +list(request, response)
+  }
+
+  class CategoriesService {
+    +list()
+  }
+
+  class CategoriesRepository {
+    +list()
+  }
+
+  class ProductsController {
+    +list(request, response)
+    +findById(request, response)
+    +findBySlug(request, response)
+  }
+
+  class ProductsService {
+    +list(filters)
+    +findById(id)
+    +findBySlug(slug)
+  }
+
+  class ProductsRepository {
+    +list(filters)
+    +findById(id)
+    +findBySlug(slug)
+  }
+
+  class ReviewsController {
+    +list(request, response)
+  }
+
+  class ReviewsService {
+    +list(filters)
+  }
+
+  class ReviewsRepository {
+    +list(filters)
+  }
+
+  class Category {
+    +id: String
+    +name: String
+    +slug: String
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+
+  class Product {
+    +id: String
+    +name: String
+    +slug: String
+    +description: String?
+    +price: Decimal
+    +promotionalPrice: Decimal?
+    +costPrice: Decimal
+    +imageUrl: String?
+    +active: Boolean
+    +featured: Boolean
+    +displayOrder: Int
+    +stockStatus: StockStatus
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+
+  class Review {
+    +id: String
+    +customerName: String
+    +rating: Int
+    +comment: String
+    +imageUrl: String?
+    +published: Boolean
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+}
+
+package "Carrinho e Pedidos" {
+  class SalesController {
+    +checkout(request, response)
+    +mine(request, response)
+  }
+
+  class SalesService {
+    +checkout(userId, input)
+    +listByUser(userId)
+  }
+
+  class SalesRepository {
+    +create(data)
+    +listByUser(userId)
+  }
+
+  class Sale {
+    +id: String
+    +customerName: String?
+    +customerPhone: String?
+    +soldAt: DateTime
+    +totalAmount: Decimal
+    +totalCost: Decimal
+    +profit: Decimal
+    +status: SaleStatus
+    +notes: String?
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+
+  class SaleItem {
+    +id: String
+    +quantity: Int
+    +unitPrice: Decimal
+    +unitCost: Decimal
+    +subtotal: Decimal
+    +createdAt: DateTime
+  }
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum StockStatus {
+  AVAILABLE
+  LIMITED
+  UNAVAILABLE
+}
+
+enum SaleStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELED
+}
+
+AuthController --> AuthService
+AuthService --> UsersRepository
+UsersRepository --> User
+
+CategoriesController --> CategoriesService
+CategoriesService --> CategoriesRepository
+CategoriesRepository --> Category
+
+ProductsController --> ProductsService
+ProductsService --> ProductsRepository
+ProductsRepository --> Product
+
+ReviewsController --> ReviewsService
+ReviewsService --> ReviewsRepository
+ReviewsRepository --> Review
+
+SalesController --> SalesService
+SalesService --> SalesRepository
+SalesService --> ProductsRepository
+SalesRepository --> Sale
+SalesRepository --> SaleItem
+
+User "1" -- "0..*" Sale
+Category "1" -- "0..*" Product
+Product "1" -- "0..*" Review
+Sale "1" -- "1..*" SaleItem
+Product "1" -- "0..*" SaleItem
+
+User --> Role
+Product --> StockStatus
+Sale --> SaleStatus
+
+note right of ProductsController
+  Usado pelo catalogo, busca
+  e pagina de produto.
+end note
+
+note right of SalesController
+  Registra o checkout autenticado
+  antes do pedido seguir pelo WhatsApp.
+end note
+
+
+@enduml
