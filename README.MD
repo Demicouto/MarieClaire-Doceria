@@ -1,133 +1,390 @@
 # Marie Claire Doceria
 
-Sistema full-stack para doceria com vitrine publica, carrinho por WhatsApp, painel administrativo, API Node/Express e PostgreSQL.
+> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa para finalização de pedidos pelo whatsapp.
 
-## Estrutura
+![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+![Next.js](https://img.shields.io/badge/Next.js-16+-black?logo=next.js)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-336791?logo=postgresql)
+
+---
+
+## Indice
+
+- [Sobre](#sobre)
+- [Funcionalidades](#funcionalidades)
+- [Escopo Atual](#escopo-atual)
+- [Atores do Sistema](#atores-do-sistema)
+- [Arquitetura](#arquitetura)
+- [Design](#design)
+- [Tecnologias](#tecnologias)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Como Comecar](#como-comecar)
+- [Rotas da API](#rotas-da-api)
+- [Documentacao](#documentacao)
+- [Contribuindo](#contribuindo)
+
+---
+
+## Sobre
+
+**Marie Claire Doceria** e uma aplicacao full-stack para apresentar produtos de uma doceria e facilitar encomendas. O cliente pode navegar pelo catalogo, pesquisar produtos, adicionar itens ao carrinho e iniciar o pedido pelo WhatsApp.
+
+O projeto tambem possui base administrativa no back-end, mas as funcionalidades completas de dashboard, ingredientes, metricas e operacoes internas foram adiadas para uma etapa futura. No front-end, a rota administrativa deve permanecer como tela provisoria.
+
+---
+
+## Funcionalidades
+
+### Autenticacao
+
+- Cadastro de cliente.
+- Login com JWT.
+- Recuperacao do usuario autenticado.
+- Atualizacao de perfil.
+- Sessao armazenada no navegador.
+
+### Catalogo Publico
+
+- Listagem de produtos.
+- Busca por termo via query string.
+- Filtro por categoria.
+- Pagina de detalhe do produto.
+- Exibicao de produtos com preco, imagem, descricao e status.
+
+### Carrinho e Pedido pelo WhatsApp
+
+- Adicao de produtos ao carrinho.
+- Carrinho armazenado localmente no navegador.
+- Edicao de quantidade.
+- Remocao de itens.
+- Calculo de total estimado.
+- Registro de checkout autenticado no back-end.
+- Abertura do WhatsApp com mensagem de pedido preenchida.
+
+### Paginas Publicas
+
+- Home.
+- Catalogo.
+- Detalhe de produto.
+- Carrinho.
+- Login.
+- Cadastro.
+- Perfil.
+- Contato.
+- Nossa Historia.
+
+### Area Administrativa Provisoria
+
+- Rota administrativa preservada para evolucao futura.
+
+---
+
+## Escopo Atual
+
+| Status | Funcionalidade |
+| ------ | -------------- |
+| Funcional | Cadastro e login |
+| Funcional | Perfil do cliente |
+| Funcional | Catalogo com busca |
+| Funcional | Detalhe de produto |
+| Funcional | Carrinho local |
+| Funcional | Pedido pelo WhatsApp |
+| Parcial | Registro de checkout no back-end |
+| Provisorio | Dashboard/admin |
+| Adiado | Ingredientes, metricas e CRUDs administrativos completos |
+
+---
+
+## Atores do Sistema
+
+### Cliente
+
+- Acessa as paginas publicas.
+- Cria conta e faz login.
+- Navega pelo catalogo.
+- Pesquisa produtos.
+- Adiciona produtos ao carrinho.
+- Finaliza a encomenda pelo WhatsApp.
+
+### Administradora
+
+- Tera acesso a area administrativa em versoes futuras.
+- Futuramente podera gerenciar produtos, ingredientes, vendas, avaliacoes e metricas.
+- No escopo atual, a rota administrativa fica reservada como implementacao futura.
+
+---
+
+## Arquitetura
+
+```text
+Cliente / Browser
+      |
+      v
+Front-end - Next.js + React
+      |
+      | HTTP / JSON
+      v
+Back-end - Node.js + Express + TypeScript
+      |
+      | Prisma ORM
+      v
+PostgreSQL
+```
+
+### Fluxo principal de pedido
+
+```text
+Catalogo -> Adicionar ao carrinho -> Carrinho -> Checkout autenticado -> WhatsApp
+```
+
+## Design
+
+O layout e a identidade visual foram planejados no Figma.
+
+Prototipo:
+
+https://www.figma.com/design/0tXtxwWath1zM6sR7BZ160/Marie-Claire---Doceria---Design?node-id=0-1&t=Qq8fRH3FlZGYRYQw-1
+
+---
+
+## Tecnologias
+
+### Front-end
+
+- Next.js 16.
+- React 19.
+- TypeScript.
+- CSS Modules.
+- API Routes externas via `fetch`.
+
+### Back-end
+
+- Node.js.
+- Express.
+- TypeScript.
+- Prisma ORM.
+- JWT.
+- bcryptjs.
+
+### Banco de Dados
+
+- PostgreSQL 15.
+- Migrations com Prisma.
+- Seed para dados iniciais.
+
+### Testes
+
+- Vitest.
+- Supertest.
+
+---
+
+## Estrutura do Projeto
 
 ```text
 MarieClaire-Doceria/
   Docs/
-  front-end/
+    casosdeuso.puml
+    casosdeuso.pdf
+    diagrama-classes-backend.puml
   back-end/
+    prisma/
+    src/
+      modules/
+        auth/
+        categories/
+        products/
+      middlewares/
+      shared/
+      app.ts
+      routes.ts
+      server.ts
+    tests/
+  front-end/
+    public/
+    src/
+      app/
+      components/
+      features/
+      lib/
+      services/
+      store/
+      styles/
   docker-compose.yml
+  README.MD
 ```
 
-## Stack
+## Como Comecar
 
-- Frontend: Next.js 16, React 19, TypeScript e CSS Modules.
-- Backend: Node.js, Express, TypeScript, Zod, JWT e bcryptjs.
-- Banco: PostgreSQL com Prisma ORM.
-- Testes: Vitest e Supertest.
+### Requisitos
 
-## Rodar Localmente
+- Node.js 18+.
+- npm 9+.
+- Docker e Docker Compose.
+- Git.
 
-Suba o banco:
+### 1. Clonar o repositorio
+
+```bash
+git clone https://github.com/demicouto/MarieClaire-Doceria.git
+cd MarieClaire-Doceria
+```
+
+### 2. Subir o PostgreSQL
 
 ```bash
 docker compose up -d
 ```
 
-Backend:
+O banco sobe com:
+
+- Host: `localhost`
+- Porta: `5432`
+- Usuario: `postgres`
+- Senha: `postgres`
+- Banco: `marieclaire`
+
+### 3. Configurar o back-end
+
+Crie o arquivo `back-end/.env`:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/marieclaire?schema=public"
+JWT_SECRET="??"
+JWT_EXPIRES_IN="7d"
+FRONTEND_URL="http://localhost:3000"
+PORT=3333
+```
+
+Instale dependencias, rode migrations e seed:
 
 ```bash
 cd back-end
 npm install
-copy .env.example .env
 npm run db:setup
 npm run dev
 ```
 
-Frontend:
+Back-end:
+
+```text
+http://localhost:3333
+```
+
+Healthcheck:
+
+```text
+http://localhost:3333/health
+```
+
+### 4. Configurar o front-end
+
+Crie o arquivo `front-end/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL="http://localhost:3333/api/v1"
+NEXT_PUBLIC_WHATSAPP_NUMBER="5581997551188"
+```
+
+Instale dependencias e rode o projeto:
 
 ```bash
 cd front-end
 npm install
-copy .env.example .env.local
 npm run dev
 ```
 
-URLs:
+Front-end:
 
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:3333`
-- Healthcheck: `http://localhost:3333/health`
+```text
+http://localhost:3000
+```
 
-Admin criado pelo seed:
+### Usuario admin do seed
 
-- Email: `admin@marieclaire.local`
-- Senha: `Admin@12345`
+```text
+Email: admin@marieclaire.local
+Senha: Admin@12345
+```
+
+---
 
 ## Scripts Uteis
 
-Backend:
+### Back-end
 
 ```bash
+npm run dev
+npm run build
+npm run lint
+npm test
 npm run db:setup
 npm run db:seed
 npm run db:reset
-npm run lint
-npm test
 ```
 
-Frontend:
+### Front-end
 
 ```bash
-npm run lint
+npm run dev
 npm run build
+npm run lint
 ```
 
-## Funcionalidades
-
-- Catalogo com busca e filtro por categoria.
-- Detalhe de produto em `/produto/[slug]`.
-- Carrinho local em `/carrinho`.
-- Finalizacao por WhatsApp.
-- Login/cadastro com API.
-- Perfil em `/perfil`.
-- Painel admin inicial em `/admin`.
-- Admin gerencia categorias, produtos, ingredientes e vendas.
-- Dashboard admin com receita, lucro, vendas e produtos.
+---
 
 ## Rotas da API
 
-Publicas:
+A API e montada sob o prefixo configurado pela aplicacao. No uso local do front-end, o padrao esperado e:
 
-- `POST /api/v1/auth/register`
-- `POST /api/v1/auth/login`
-- `GET /api/v1/categories`
-- `GET /api/v1/products`
-- `GET /api/v1/products/:id`
-- `GET /api/v1/products/slug/:slug`
-- `GET /api/v1/reviews`
-
-Admin:
-
-- `POST/PATCH/DELETE /api/v1/admin/products`
-- `POST/PATCH/DELETE /api/v1/admin/categories`
-- `GET/POST/PATCH/DELETE /api/v1/admin/ingredients`
-- `GET/POST /api/v1/admin/sales`
-- `GET /api/v1/admin/dashboard/summary`
-
-## Conferir no DBeaver
-
-Listar tabelas:
-
-```sql
-SELECT table_name
-FROM information_schema.tables
-WHERE table_schema = 'public'
-  AND table_type = 'BASE TABLE'
-ORDER BY table_name;
+```text
+http://localhost:3333/api/v1
 ```
 
-Contar registros:
+### Autenticacao
 
-```sql
-SELECT 'User' AS tabela, COUNT(*) FROM "User"
-UNION ALL SELECT 'Category', COUNT(*) FROM "Category"
-UNION ALL SELECT 'Product', COUNT(*) FROM "Product"
-UNION ALL SELECT 'Review', COUNT(*) FROM "Review"
-UNION ALL SELECT 'Ingredient', COUNT(*) FROM "Ingredient"
-UNION ALL SELECT 'Sale', COUNT(*) FROM "Sale"
-UNION ALL SELECT 'SaleItem', COUNT(*) FROM "SaleItem";
-```
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| POST | `/auth/register` | Cadastra usuario |
+| POST | `/auth/login` | Realiza login |
+| GET | `/auth/me` | Retorna perfil autenticado |
+| PATCH | `/auth/me` | Atualiza perfil autenticado |
+
+### Catalogo
+
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| GET | `/categories` | Lista categorias |
+| GET | `/products` | Lista produtos com filtros |
+| GET | `/products/:id` | Busca produto por id |
+| GET | `/products/slug/:slug` | Busca produto por slug |
+| GET | `/reviews` | Lista avaliacoes publicadas |
+
+### Pedidos
+
+| Metodo | Rota | Descricao |
+| ------ | ---- | --------- |
+| GET | `/sales/my` | Lista pedidos do usuario autenticado |
+
+## Documentacao
+
+- Diagrama de casos de uso: `Docs/casosdeuso.puml`
+- PDF de casos de uso: `Docs/casosdeuso.pdf`
+- Diagrama de classes do back-end atual: `Docs/diagrama-classes-backend.puml`
+
+O diagrama de classes considera os modulos em uso no escopo atual: autenticacao, usuarios, catalogo, avaliacoes publicas e checkout/pedidos. Ele nao inclui o dashboard nem os CRUDs administrativos adiados.
+
+---
+
+## Contribuindo
+
+1. Faca um fork do projeto.
+2. Crie uma branch para sua alteracao.
+3. Commit suas mudancas.
+4. Envie a branch para o repositorio remoto.
+5. Abra um pull request.
+
+## Suporte
+
+Para duvidas, abra uma issue no repositorio ou entre em contato com a equipe do projeto.
