@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DynamicImage from "@/components/DynamicImage";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
@@ -152,7 +153,7 @@ export default async function Home() {
             {products.map((product) => (
               <article key={product.name} className={styles.productCard}>
                 <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"} className={styles.productImageWrap}>
-                  <Image src={product.image} alt={product.name} width={450} height={600} />
+                  <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
                 </Link>
 
                 <div className={styles.productInfo}>
@@ -190,7 +191,7 @@ export default async function Home() {
             {reviews.map((review) => (
               <article key={review.name + review.date} className={styles.reviewCard}>
                 <div className={styles.reviewImageWrap}>
-                  <Image src={review.image} alt={review.name} width={491} height={737} />
+                  <DynamicImage src={review.image} alt={review.name} width={491} height={737} />
                 </div>
                 <div className={styles.reviewBody}>
                   <Image src="/figma/stars.svg" alt="5 estrelas" width={108} height={20} />

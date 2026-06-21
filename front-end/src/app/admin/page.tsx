@@ -184,7 +184,7 @@ export default function AdminPage() {
         <nav className={styles.sideNav}>
           <a href="#dashboard">Dashboard</a>
           <Link href="/admin/pedidos">Pedidos</Link>
-          <a href="#top-produtos">Produtos</a>
+          <Link href="/admin/produtos">Produtos</Link>
           <a href="#estoque-baixo">Ingredientes</a>
           <Link href="/perfil">Perfil</Link>
           <Link href="/catalogo">Loja</Link>

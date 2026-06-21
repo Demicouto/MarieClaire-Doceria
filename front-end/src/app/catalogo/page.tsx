@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DynamicImage from "@/components/DynamicImage";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
@@ -143,7 +144,7 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
                 <article key={`${product.name}-${index}`} className={styles.productCard}>
                   <div className={styles.productImageWrap}>
                     <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"}>
-                      <Image src={product.image} alt={product.name} width={450} height={600} />
+                      <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
                     </Link>
                     <span className={styles.discountBadge}>-10%</span>
                     {isProductCard(product) ? (
@@ -190,7 +191,7 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
               {reviews.map((review) => (
                 <article key={`${review.product}-${review.date}`} className={styles.reviewCard}>
                   <div className={styles.reviewImageWrap}>
-                    <Image src={review.image} alt={review.product} width={491} height={737} />
+                    <DynamicImage src={review.image} alt={review.product} width={491} height={737} />
                   </div>
 
                   <div className={styles.reviewBody}>

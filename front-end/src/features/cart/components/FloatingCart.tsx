@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import DynamicImage from "@/components/DynamicImage";
 import {
   cartTotal,
   clearCart,
@@ -80,7 +80,7 @@ export default function FloatingCart() {
                 <div className={styles.items}>
                   {items.map((item) => (
                     <article key={item.id}>
-                      <Image src={item.image} alt={item.name} width={72} height={72} />
+                      <DynamicImage src={item.image} alt={item.name} width={72} height={72} />
                       <div>
                         <h3>{item.name}</h3>
                         <p>{formatCurrency(item.unitPrice)}</p>

@@ -1,4 +1,4 @@
-import { apiRequest, authHeaders } from "@/lib/api";
+import { apiRequest, authHeaders, type ApiCategory } from "@/lib/api";
 
 export type AdminSummary = {
   totalSales: number;
@@ -39,6 +39,28 @@ export type AdminIngredient = {
   unitCost: string | number;
 };
 
+export type AdminProduct = {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string | null;
+  price: string | number;
+  imageUrl?: string | null;
+  active: boolean;
+  stockStatus: "AVAILABLE" | "LIMITED" | "UNAVAILABLE";
+  category?: ApiCategory | null;
+};
+
+export type AdminProductInput = {
+  name: string;
+  description?: string;
+  price: number;
+  imageUrl?: string;
+  categoryId: string;
+  active: boolean;
+  stockStatus: "AVAILABLE" | "UNAVAILABLE";
+};
+
 export function getAdminSummary() {
   return apiRequest<AdminSummary>("/admin/dashboard/summary", {
     headers: authHeaders(),
@@ -61,6 +83,35 @@ export function updateAdminSaleStatus(id: string, status: AdminSale["status"]) {
 
 export function listAdminIngredients() {
   return apiRequest<AdminIngredient[]>("/admin/ingredients", {
+    headers: authHeaders(),
+  });
+}
+
+export function listAdminProducts() {
+  return apiRequest<AdminProduct[]>("/admin/products", {
+    headers: authHeaders(),
+  });
+}
+
+export function createAdminProduct(input: AdminProductInput) {
+  return apiRequest<AdminProduct>("/admin/products", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(input),
+  });
+}
+
+export function updateAdminProduct(id: string, input: AdminProductInput) {
+  return apiRequest<AdminProduct>(`/admin/products/${id}`, {
+    method: "PATCH",
+    headers: authHeaders(),
+    body: JSON.stringify(input),
+  });
+}
+
+export function removeAdminProduct(id: string) {
+  return apiRequest<void>(`/admin/products/${id}`, {
+    method: "DELETE",
     headers: authHeaders(),
   });
 }

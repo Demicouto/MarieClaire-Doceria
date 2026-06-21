@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import DynamicImage from "@/components/DynamicImage";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {
@@ -105,7 +105,7 @@ export default function CarrinhoPage() {
             <div className={styles.items}>
               {items.map((item) => (
                 <article key={item.id} className={styles.item}>
-                  <Image src={item.image} alt={item.name} width={140} height={140} />
+                  <DynamicImage src={item.image} alt={item.name} width={140} height={140} />
                   <div className={styles.itemInfo}>
                     <h2>{item.name}</h2>
                     <p>{formatCurrency(item.unitPrice)} cada</p>
