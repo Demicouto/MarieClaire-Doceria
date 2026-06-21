@@ -43,6 +43,18 @@ function customerLabel(order: AdminSale) {
   return order.customerName || "Cliente sem nome";
 }
 
+function buildCustomerWhatsappLink(phone: string | null | undefined) {
+  const digits = phone?.replace(/\D/g, "") ?? "";
+
+  if (digits.length < 10) {
+    return "";
+  }
+
+  const whatsappNumber = digits.startsWith("55") ? digits : `55${digits}`;
+  const message = encodeURIComponent("Seu pedido foi confirmado, aguarde novas instruções");
+  return `https://wa.me/${whatsappNumber}?text=${message}`;
+}
+
 export default function AdminPedidosPage() {
   const [user, setUser] = useState<StoredUser | null>(null);
   const [orders, setOrders] = useState<AdminSale[]>([]);
@@ -105,6 +117,11 @@ export default function AdminPedidosPage() {
   const selectedOrder = useMemo(() => {
     return orders.find((order) => order.id === selectedId) ?? filteredOrders[0] ?? null;
   }, [filteredOrders, orders, selectedId]);
+
+  const customerWhatsappLink = useMemo(
+    () => buildCustomerWhatsappLink(selectedOrder?.customerPhone),
+    [selectedOrder?.customerPhone]
+  );
 
   const counters = useMemo(() => {
     return orders.reduce(
@@ -303,6 +320,18 @@ export default function AdminPedidosPage() {
                       <span>Cliente</span>
                       <strong>{customerLabel(selectedOrder)}</strong>
                       <p>{selectedOrder.customerPhone || "Telefone nao informado"}</p>
+                      {customerWhatsappLink ? (
+                        <a
+                          className={styles.whatsappLink}
+                          href={customerWhatsappLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Enviar confirmacao no WhatsApp
+                        </a>
+                      ) : (
+                        <span className={styles.whatsappUnavailable}>WhatsApp indisponivel</span>
+                      )}
                     </div>
 
                     <div className={styles.detailBlock}>

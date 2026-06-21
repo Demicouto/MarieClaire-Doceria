@@ -422,6 +422,26 @@
   font: 600 13px/1.4 "Inter", sans-serif;
 }
 
+.whatsappLink {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border-radius: 8px;
+  background: #2f6959;
+  color: #fff;
+  padding: 0 14px;
+  text-align: center;
+  font: 800 12px/1.2 "Inter", sans-serif;
+}
+
+.whatsappUnavailable {
+  margin-top: 12px;
+  color: #9a7f74 !important;
+  font: 800 11px/1.2 "Inter", sans-serif !important;
+}
+
 .statusControl {
   display: grid;
   gap: 8px;
