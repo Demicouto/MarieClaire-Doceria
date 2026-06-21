@@ -19,6 +19,7 @@ export type AdminSale = {
   totalCost: string | number;
   profit: string | number;
   status: "PENDING" | "CONFIRMED" | "DELIVERED" | "CANCELED";
+  notes?: string | null;
   items: Array<{
     id: string;
     quantity: number;
@@ -47,6 +48,14 @@ export function getAdminSummary() {
 export function listAdminSales() {
   return apiRequest<AdminSale[]>("/admin/sales", {
     headers: authHeaders(),
+  });
+}
+
+export function updateAdminSaleStatus(id: string, status: AdminSale["status"]) {
+  return apiRequest<AdminSale>(`/admin/sales/${id}/status`, {
+    method: "PATCH",
+    headers: authHeaders(),
+    body: JSON.stringify({ status }),
   });
 }
 
