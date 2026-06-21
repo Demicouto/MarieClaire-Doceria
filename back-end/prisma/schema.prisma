@@ -25,6 +25,11 @@ enum SaleStatus {
   CANCELED
 }
 
+enum StockMovementType {
+  ENTRY
+  EXIT
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -97,9 +102,25 @@ model Ingredient {
   name              String   @unique
   unit              String
   availableQuantity Decimal  @db.Decimal(10, 3)
+  minimumQuantity   Decimal  @default(0) @db.Decimal(10, 3)
   unitCost          Decimal  @db.Decimal(10, 2)
+  expiresAt         DateTime?
+  movements         StockMovement[]
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+}
+
+model StockMovement {
+  id           String            @id @default(uuid())
+  ingredientId String
+  ingredient   Ingredient        @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  type         StockMovementType
+  quantity     Decimal           @db.Decimal(10, 3)
+  note         String?
+  occurredAt   DateTime          @default(now())
+  createdAt    DateTime          @default(now())
+
+  @@index([ingredientId, occurredAt])
 }
 
 model Sale {
