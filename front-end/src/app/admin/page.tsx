@@ -55,7 +55,10 @@ function formatDateTime(value: string) {
   }).format(new Date(value));
 }
 
-function stockThreshold(unit: string) {
+function stockThreshold(unit: string, minimumQuantity?: string | number) {
+  const configuredMinimum = toNumber(minimumQuantity);
+  if (configuredMinimum > 0) return configuredMinimum;
+
   const normalizedUnit = unit.toLowerCase();
   if (["un", "und", "unid", "unidade", "unidades"].includes(normalizedUnit)) {
     return 20;
@@ -158,7 +161,11 @@ export default function AdminPage() {
       .slice(0, 5);
 
     const lowStockIngredients = ingredients
-      .filter((ingredient) => toNumber(ingredient.availableQuantity) <= stockThreshold(ingredient.unit))
+      .filter(
+        (ingredient) =>
+          toNumber(ingredient.availableQuantity) <=
+          stockThreshold(ingredient.unit, ingredient.minimumQuantity)
+      )
       .sort((a, b) => toNumber(a.availableQuantity) - toNumber(b.availableQuantity))
       .slice(0, 6);
 
@@ -185,7 +192,7 @@ export default function AdminPage() {
           <a href="#dashboard">Dashboard</a>
           <Link href="/admin/pedidos">Pedidos</Link>
           <Link href="/admin/produtos">Produtos</Link>
-          <a href="#estoque-baixo">Ingredientes</a>
+          <Link href="/admin/estoque">Estoque</Link>
           <Link href="/perfil">Perfil</Link>
           <Link href="/catalogo">Loja</Link>
         </nav>
@@ -348,7 +355,7 @@ export default function AdminPage() {
                   <div className={styles.stockList}>
                     {dashboard.lowStockIngredients.map((ingredient) => {
                       const quantity = toNumber(ingredient.availableQuantity);
-                      const threshold = stockThreshold(ingredient.unit);
+                      const threshold = stockThreshold(ingredient.unit, ingredient.minimumQuantity);
                       const progress = Math.max(0, Math.min(100, (quantity / threshold) * 100));
 
                       return (

@@ -167,7 +167,7 @@ export default function AdminPedidosPage() {
           <Link href="/admin">Dashboard</Link>
           <Link className={styles.activeNav} href="/admin/pedidos">Pedidos</Link>
           <Link href="/admin/produtos">Produtos</Link>
-          <a href="/admin#estoque-baixo">Ingredientes</a>
+          <Link href="/admin/estoque">Estoque</Link>
           <Link href="/perfil">Perfil</Link>
           <Link href="/catalogo">Loja</Link>
         </nav>

@@ -36,7 +36,27 @@ export type AdminIngredient = {
   name: string;
   unit: string;
   availableQuantity: string | number;
+  minimumQuantity: string | number;
   unitCost: string | number;
+  expiresAt?: string | null;
+  movements?: AdminStockMovement[];
+};
+
+export type AdminStockMovement = {
+  id: string;
+  type: "ENTRY" | "EXIT";
+  quantity: string | number;
+  note?: string | null;
+  occurredAt: string;
+};
+
+export type AdminIngredientInput = {
+  name: string;
+  unit: string;
+  availableQuantity: number;
+  minimumQuantity: number;
+  unitCost: number;
+  expiresAt?: string | null;
 };
 
 export type AdminProduct = {
@@ -84,6 +104,45 @@ export function updateAdminSaleStatus(id: string, status: AdminSale["status"]) {
 export function listAdminIngredients() {
   return apiRequest<AdminIngredient[]>("/admin/ingredients", {
     headers: authHeaders(),
+  });
+}
+
+export function createAdminIngredient(input: AdminIngredientInput) {
+  return apiRequest<AdminIngredient>("/admin/ingredients", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(input),
+  });
+}
+
+export function updateAdminIngredient(id: string, input: AdminIngredientInput) {
+  return apiRequest<AdminIngredient>(`/admin/ingredients/${id}`, {
+    method: "PATCH",
+    headers: authHeaders(),
+    body: JSON.stringify(input),
+  });
+}
+
+export function removeAdminIngredient(id: string) {
+  return apiRequest<void>(`/admin/ingredients/${id}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+}
+
+export function createAdminStockMovement(
+  id: string,
+  input: {
+    type: "ENTRY" | "EXIT";
+    quantity: number;
+    note?: string;
+    occurredAt?: string;
+  }
+) {
+  return apiRequest<AdminIngredient>(`/admin/ingredients/${id}/movements`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(input),
   });
 }
 
