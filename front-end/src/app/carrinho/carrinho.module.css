@@ -198,6 +198,14 @@
   font: 800 13px/1.35 "Inter", sans-serif;
 }
 
+.message a {
+  display: block;
+  width: max-content;
+  margin-top: 8px;
+  color: var(--brand-red);
+  text-decoration: underline;
+}
+
 .empty {
   width: min(460px, 100%);
   margin: 0 auto;
