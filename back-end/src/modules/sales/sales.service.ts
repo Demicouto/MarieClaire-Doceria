@@ -1,7 +1,7 @@
 import { prisma } from "../../database/prisma.js";
 import { AppError } from "../../shared/errors/AppError.js";
 import { salesRepository } from "./sales.repository.js";
-import type { CheckoutSaleInput, CreateSaleInput, SaleItemInput } from "./sales.schema.js";
+import type { CheckoutSaleInput, CreateSaleInput, SaleItemInput, UpdateSaleStatusInput } from "./sales.schema.js";
 import { calculateSaleTotals } from "./sales.utils.js";
 
 export const salesService = {
@@ -11,6 +11,16 @@ export const salesService = {
 
   listByUser(userId: string) {
     return salesRepository.listByUser(userId);
+  },
+
+  async updateStatus(id: string, input: UpdateSaleStatusInput) {
+    const sale = await salesRepository.findById(id);
+
+    if (!sale) {
+      throw new AppError("Pedido nao encontrado.", 404);
+    }
+
+    return salesRepository.updateStatus(id, input.status);
   },
 
   async create(input: CreateSaleInput) {
