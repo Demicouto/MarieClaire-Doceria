@@ -1,7 +1,8 @@
 import { prisma } from "../../database/prisma.js";
 import { AppError } from "../../shared/errors/AppError.js";
+import { usersRepository } from "../users/users.repository.js";
 import { salesRepository } from "./sales.repository.js";
-import type { CheckoutSaleInput, CreateSaleInput, SaleItemInput } from "./sales.schema.js";
+import type { CheckoutSaleInput, CreateSaleInput, SaleItemInput, UpdateSaleStatusInput } from "./sales.schema.js";
 import { calculateSaleTotals } from "./sales.utils.js";
 
 export const salesService = {
@@ -13,14 +14,38 @@ export const salesService = {
     return salesRepository.listByUser(userId);
   },
 
+  async updateStatus(id: string, input: UpdateSaleStatusInput) {
+    const sale = await salesRepository.findById(id);
+
+    if (!sale) {
+      throw new AppError("Pedido nao encontrado.", 404);
+    }
+
+    return salesRepository.updateStatus(id, input.status);
+  },
+
   async create(input: CreateSaleInput) {
     return this.createWithUser(input);
   },
 
   async checkout(userId: string, input: CheckoutSaleInput) {
+    const user = await usersRepository.findById(userId);
+
+    if (!user) {
+      throw new AppError("Cliente nao encontrado.", 404);
+    }
+
+    const customerName = user.name?.trim();
+    const customerPhone = user.phone?.trim();
+    const phoneDigits = customerPhone?.replace(/\D/g, "") ?? "";
+
+    if (!customerName || customerName.length < 2 || phoneDigits.length < 8) {
+      throw new AppError("Cadastre seu nome e telefone no perfil antes de realizar um pedido.", 422);
+    }
+
     return this.createWithUser({
-      customerName: input.customerName ?? undefined,
-      customerPhone: input.customerPhone ?? undefined,
+      customerName,
+      customerPhone,
       notes: input.notes ?? undefined,
       status: "PENDING",
       items: input.items

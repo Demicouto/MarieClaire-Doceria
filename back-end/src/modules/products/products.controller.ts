@@ -7,6 +7,15 @@ export const productsController = {
     return response.json(await productsService.list(request.query as ListProductsInput));
   },
 
+  async listAdmin(request: Request, response: Response) {
+    return response.json(
+      await productsService.list({
+        ...(request.query as ListProductsInput),
+        includeInactive: true
+      })
+    );
+  },
+
   async findById(request: Request, response: Response) {
     return response.json(await productsService.findById(request.params.id as string));
   },

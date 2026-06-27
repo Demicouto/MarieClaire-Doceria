@@ -13,7 +13,9 @@ export const createIngredientSchema = z.object({
     name: z.string().min(2).max(120),
     unit: z.string().min(1).max(20),
     availableQuantity: z.coerce.number().nonnegative(),
-    unitCost: money
+    minimumQuantity: z.coerce.number().nonnegative().optional(),
+    unitCost: money,
+    expiresAt: z.coerce.date().nullable().optional()
   })
 });
 
@@ -22,5 +24,16 @@ export const updateIngredientSchema = z.object({
   body: createIngredientSchema.shape.body.partial()
 });
 
+export const createStockMovementSchema = z.object({
+  params: ingredientParamsSchema.shape.params,
+  body: z.object({
+    type: z.enum(["ENTRY", "EXIT"]),
+    quantity: z.coerce.number().positive(),
+    note: z.string().trim().max(300).optional(),
+    occurredAt: z.coerce.date().optional()
+  })
+});
+
 export type CreateIngredientInput = z.infer<typeof createIngredientSchema>["body"];
 export type UpdateIngredientInput = z.infer<typeof updateIngredientSchema>["body"];
+export type CreateStockMovementInput = z.infer<typeof createStockMovementSchema>["body"];

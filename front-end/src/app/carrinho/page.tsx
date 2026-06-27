@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import DynamicImage from "@/components/DynamicImage";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {
@@ -23,6 +23,7 @@ export default function CarrinhoPage() {
   const [items, setItems] = useState<CartItem[]>(() => getCartItems());
   const [showClearModal, setShowClearModal] = useState(false);
   const [checkoutMessage, setCheckoutMessage] = useState("");
+  const [profileRequired, setProfileRequired] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
   const total = useMemo(() => cartTotal(items), [items]);
 
@@ -53,9 +54,18 @@ export default function CarrinhoPage() {
 
   async function finishByWhatsapp() {
     const user = getStoredUser();
+    setProfileRequired(false);
 
     if (!user) {
       setCheckoutMessage("Entre na sua conta para salvar o pedido no historico antes de chamar no WhatsApp.");
+      return;
+    }
+
+    const phoneDigits = user.phone?.replace(/\D/g, "") ?? "";
+
+    if (!user.name?.trim() || user.name.trim().length < 2 || phoneDigits.length < 8) {
+      setCheckoutMessage("Cadastre seu nome e telefone no perfil antes de realizar um pedido.");
+      setProfileRequired(true);
       return;
     }
 
@@ -95,7 +105,7 @@ export default function CarrinhoPage() {
             <div className={styles.items}>
               {items.map((item) => (
                 <article key={item.id} className={styles.item}>
-                  <Image src={item.image} alt={item.name} width={140} height={140} />
+                  <DynamicImage src={item.image} alt={item.name} width={140} height={140} />
                   <div className={styles.itemInfo}>
                     <h2>{item.name}</h2>
                     <p>{formatCurrency(item.unitPrice)} cada</p>
@@ -125,7 +135,12 @@ export default function CarrinhoPage() {
               <p>
                 Total estimado <strong>{formatCurrency(total)}</strong>
               </p>
-              {checkoutMessage ? <span className={styles.message}>{checkoutMessage}</span> : null}
+              {checkoutMessage ? (
+                <span className={styles.message}>
+                  {checkoutMessage}
+                  {profileRequired ? <Link href="/perfil">Completar cadastro</Link> : null}
+                </span>
+              ) : null}
               <button type="button" onClick={finishByWhatsapp} disabled={checkingOut}>
                 {checkingOut ? "Registrando..." : "Finalizar pelo WhatsApp"}
               </button>

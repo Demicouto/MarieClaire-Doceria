@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import DynamicImage from "@/components/DynamicImage";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <section className={styles.product}>
           <div className={styles.imageWrap}>
-            <Image src={image} alt={product.name} width={720} height={900} priority />
+            <DynamicImage src={image} alt={product.name} width={720} height={900} priority />
           </div>
 
           <div className={styles.info}>

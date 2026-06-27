@@ -13,6 +13,7 @@ productsRoutes.get("/slug/:slug", validateRequest(productSlugParamsSchema), asyn
 productsRoutes.get("/:id", validateRequest(productParamsSchema), asyncHandler(productsController.findById));
 
 adminProductsRoutes.use(requireAuth, requireAdmin);
+adminProductsRoutes.get("/", validateRequest(listProductsSchema), asyncHandler(productsController.listAdmin));
 adminProductsRoutes.post("/", validateRequest(createProductSchema), asyncHandler(productsController.create));
 adminProductsRoutes.patch("/:id", validateRequest(updateProductSchema), asyncHandler(productsController.update));
 adminProductsRoutes.delete("/:id", validateRequest(productParamsSchema), asyncHandler(productsController.remove));

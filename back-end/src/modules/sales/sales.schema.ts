@@ -27,6 +27,16 @@ export const checkoutSaleSchema = z.object({
   })
 });
 
+export const updateSaleStatusSchema = z.object({
+  params: z.object({
+    id: z.string().uuid()
+  }),
+  body: z.object({
+    status: z.enum(["PENDING", "CONFIRMED", "DELIVERED", "CANCELED"])
+  })
+});
+
 export type CreateSaleInput = z.infer<typeof createSaleSchema>["body"];
 export type CheckoutSaleInput = z.infer<typeof checkoutSaleSchema>["body"];
+export type UpdateSaleStatusInput = z.infer<typeof updateSaleStatusSchema>["body"];
 export type SaleItemInput = z.infer<typeof saleItemSchema>;

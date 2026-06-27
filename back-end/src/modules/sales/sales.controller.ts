@@ -10,6 +10,10 @@ export const salesController = {
     return response.status(201).json(await salesService.create(request.body));
   },
 
+  async updateStatus(request: Request, response: Response) {
+    return response.json(await salesService.updateStatus(request.params.id as string, request.body));
+  },
+
   async checkout(request: Request, response: Response) {
     return response.status(201).json(await salesService.checkout(request.user!.id, request.body));
   },

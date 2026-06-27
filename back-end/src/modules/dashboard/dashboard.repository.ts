@@ -4,6 +4,9 @@ export const dashboardRepository = {
   async summary() {
     const [sales, productsCount, ingredientsCount, customersCount] = await Promise.all([
       prisma.sale.aggregate({
+        where: {
+          status: { not: "CANCELED" }
+        },
         _sum: {
           totalAmount: true,
           totalCost: true,

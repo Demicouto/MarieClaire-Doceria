@@ -19,6 +19,8 @@ type CreateSaleData = {
   }>;
 };
 
+type SaleStatus = "PENDING" | "CONFIRMED" | "DELIVERED" | "CANCELED";
+
 export const salesRepository = {
   list() {
     return prisma.sale.findMany({
@@ -51,6 +53,37 @@ export const salesRepository = {
           create: data.items
         }
       },
+      include: {
+        items: {
+          include: {
+            product: {
+              select: { id: true, name: true }
+            }
+          }
+        }
+      }
+    });
+  },
+
+  findById(id: string) {
+    return prisma.sale.findUnique({
+      where: { id },
+      include: {
+        items: {
+          include: {
+            product: {
+              select: { id: true, name: true }
+            }
+          }
+        }
+      }
+    });
+  },
+
+  updateStatus(id: string, status: SaleStatus) {
+    return prisma.sale.update({
+      where: { id },
+      data: { status },
       include: {
         items: {
           include: {
