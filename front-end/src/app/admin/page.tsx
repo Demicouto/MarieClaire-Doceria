@@ -118,7 +118,7 @@ export default function AdminPage() {
         setIngredients(ingredientsData);
       } catch (error) {
         if (!active) return;
-        setMessage(error instanceof Error ? error.message : "Nao foi possivel carregar o painel admin.");
+        setMessage(error instanceof Error ? error.message : "Não foi possível carregar o painel admin.");
       } finally {
         if (active) {
           setLoading(false);
@@ -183,7 +183,7 @@ export default function AdminPage() {
 
   return (
     <main className={styles.adminPage}>
-      <aside className={styles.sidebar} aria-label="Navegacao admin">
+      <aside className={styles.sidebar} aria-label="Navegação admin">
         <Link className={styles.brand} href="/">
           <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
         </Link>
@@ -367,7 +367,7 @@ export default function AdminPage() {
                           <div className={styles.stockBar} aria-hidden="true">
                             <span style={{ width: `${progress}%` }} />
                           </div>
-                          <p>Custo unitario: {formatCurrency(ingredient.unitCost)}</p>
+                          <p>Custo unitário: {formatCurrency(ingredient.unitCost)}</p>
                         </article>
                       );
                     })}

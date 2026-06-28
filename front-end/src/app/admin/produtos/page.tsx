@@ -19,6 +19,7 @@ type ProductDraft = {
   name: string;
   description: string;
   price: string;
+  costPrice: string;
   imageUrl: string;
   categoryId: string;
   available: boolean;
@@ -28,6 +29,7 @@ const emptyDraft: ProductDraft = {
   name: "",
   description: "",
   price: "",
+  costPrice: "",
   imageUrl: "",
   categoryId: "",
   available: true,
@@ -38,6 +40,7 @@ function toDraft(product: AdminProduct): ProductDraft {
     name: product.name,
     description: product.description ?? "",
     price: String(product.price),
+    costPrice: String(product.costPrice ?? 0),
     imageUrl: product.imageUrl ?? "",
     categoryId: product.category?.id ?? "",
     available: product.active && product.stockStatus !== "UNAVAILABLE",
@@ -151,6 +154,7 @@ export default function AdminProdutosPage() {
       name: draft.name.trim(),
       description: draft.description.trim() || undefined,
       price: Number(draft.price),
+      costPrice: Number(draft.costPrice),
       imageUrl: draft.imageUrl.trim() || undefined,
       categoryId: draft.categoryId,
       active: draft.available,
@@ -170,6 +174,11 @@ export default function AdminProdutosPage() {
 
     if (!Number.isFinite(Number(draft.price)) || Number(draft.price) < 0) {
       setMessage("Informe um preco valido.");
+      return;
+    }
+
+    if (!Number.isFinite(Number(draft.costPrice)) || Number(draft.costPrice) < 0) {
+      setMessage("Informe um custo unitario valido.");
       return;
     }
 
@@ -311,6 +320,19 @@ export default function AdminProdutosPage() {
                     />
                   </label>
 
+                  <label>
+                    <span>Custo unitario</span>
+                    <input
+                      required
+                      min="0"
+                      step="0.01"
+                      type="number"
+                      value={draft.costPrice}
+                      onChange={(event) => updateDraft("costPrice", event.target.value)}
+                      placeholder="0,00"
+                    />
+                  </label>
+
                   <label className={styles.fullField}>
                     <span>Descricao</span>
                     <textarea
@@ -384,6 +406,7 @@ export default function AdminProdutosPage() {
                         <h3>{product.name}</h3>
                         <p>{product.description || "Sem descricao."}</p>
                         <strong>{formatCurrency(product.price)}</strong>
+                        <small>Custo unitario: {formatCurrency(product.costPrice ?? 0)}</small>
                       </div>
                       <div className={styles.productActions}>
                         <button type="button" onClick={() => startEditing(product)}>Editar</button>
