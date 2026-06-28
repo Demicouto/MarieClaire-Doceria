@@ -38,7 +38,6 @@ export type AdminIngredient = {
   availableQuantity: string | number;
   minimumQuantity: string | number;
   unitCost: string | number;
-  expiresAt?: string | null;
   movements?: AdminStockMovement[];
 };
 
@@ -56,7 +55,6 @@ export type AdminIngredientInput = {
   availableQuantity: number;
   minimumQuantity: number;
   unitCost: number;
-  expiresAt?: string | null;
 };
 
 export type AdminProduct = {
@@ -65,6 +63,7 @@ export type AdminProduct = {
   slug: string;
   description?: string | null;
   price: string | number;
+  costPrice: string | number;
   imageUrl?: string | null;
   active: boolean;
   stockStatus: "AVAILABLE" | "LIMITED" | "UNAVAILABLE";
@@ -75,6 +74,7 @@ export type AdminProductInput = {
   name: string;
   description?: string;
   price: number;
+  costPrice: number;
   imageUrl?: string;
   categoryId: string;
   active: boolean;

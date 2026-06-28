@@ -104,7 +104,6 @@ model Ingredient {
   availableQuantity Decimal  @db.Decimal(10, 3)
   minimumQuantity   Decimal  @default(0) @db.Decimal(10, 3)
   unitCost          Decimal  @db.Decimal(10, 2)
-  expiresAt         DateTime?
   movements         StockMovement[]
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt

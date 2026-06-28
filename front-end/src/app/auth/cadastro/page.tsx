@@ -34,7 +34,7 @@ export default function CadastroPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message ?? "Nao foi possivel cadastrar.");
+        throw new Error(data.message ?? "Não foi possível cadastrar.");
       }
 
       localStorage.setItem("marieclaire.token", data.token);
@@ -44,7 +44,7 @@ export default function CadastroPage() {
       router.push("/");
     } catch (error) {
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel cadastrar.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível cadastrar.");
     } finally {
       setLoading(false);
     }
@@ -120,7 +120,7 @@ export default function CadastroPage() {
             ) : null}
 
             <p className={styles.switchLine}>
-              <span>Ja Tem Uma Conta?</span>
+              <span>Já Possui Uma Conta?</span>
               <Link href="/auth/login" className={styles.switchLink}>
                 Entre
               </Link>

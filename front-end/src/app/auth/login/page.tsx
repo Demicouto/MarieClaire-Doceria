@@ -77,7 +77,7 @@ export default function LoginPage() {
 
         <section className={styles.card}>
           <div className={styles.formWrap}>
-            <h2 className={styles.title}>Seja bem vindo!</h2>
+            <h2 className={styles.title}>Seja bem-vindo!</h2>
 
             <form className={styles.fields} onSubmit={handleSubmit}>
               <div className={styles.field}>

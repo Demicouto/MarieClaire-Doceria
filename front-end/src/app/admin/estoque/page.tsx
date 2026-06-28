@@ -21,7 +21,6 @@ type IngredientDraft = {
   availableQuantity: string;
   minimumQuantity: string;
   unitCost: string;
-  expiresAt: string;
 };
 
 type MovementDraft = {
@@ -37,7 +36,6 @@ const emptyIngredient: IngredientDraft = {
   availableQuantity: "0",
   minimumQuantity: "0",
   unitCost: "0",
-  expiresAt: "",
 };
 
 const emptyMovement: MovementDraft = {
@@ -55,25 +53,15 @@ function formatQuantity(value: string | number, unit: string) {
   return `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 }).format(numberValue(value))} ${unit}`;
 }
 
-function formatDate(value: string | null | undefined) {
-  if (!value) return "Sem validade";
-  return new Intl.DateTimeFormat("pt-BR").format(new Date(value));
-}
-
-function dateInputValue(value: string | null | undefined) {
-  return value ? value.slice(0, 10) : "";
-}
-
-function expiryState(value: string | null | undefined) {
-  if (!value) return "none";
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const expiry = new Date(value);
-  expiry.setHours(0, 0, 0, 0);
-  const days = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
-  if (days < 0) return "expired";
-  if (days <= 7) return "soon";
-  return "ok";
+function formatDateTime(value: string | null | undefined) {
+  if (!value) return "-";
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
 }
 
 export default function AdminEstoquePage() {
@@ -132,8 +120,7 @@ export default function AdminEstoquePage() {
     const low = ingredients.filter(
       (item) => numberValue(item.availableQuantity) <= numberValue(item.minimumQuantity)
     ).length;
-    const expiring = ingredients.filter((item) => ["soon", "expired"].includes(expiryState(item.expiresAt))).length;
-    return { total: ingredients.length, low, expiring };
+    return { total: ingredients.length, low };
   }, [ingredients]);
 
   function editIngredient(item: AdminIngredient) {
@@ -144,7 +131,6 @@ export default function AdminEstoquePage() {
       availableQuantity: String(item.availableQuantity),
       minimumQuantity: String(item.minimumQuantity),
       unitCost: String(item.unitCost),
-      expiresAt: dateInputValue(item.expiresAt),
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -161,7 +147,6 @@ export default function AdminEstoquePage() {
       availableQuantity: numberValue(ingredientDraft.availableQuantity),
       minimumQuantity: numberValue(ingredientDraft.minimumQuantity),
       unitCost: numberValue(ingredientDraft.unitCost),
-      expiresAt: ingredientDraft.expiresAt || null,
     };
   }
 
@@ -261,7 +246,6 @@ export default function AdminEstoquePage() {
             <section className={styles.summary}>
               <article><span>Itens cadastrados</span><strong>{summary.total}</strong></article>
               <article><span>Estoque baixo</span><strong>{summary.low}</strong></article>
-              <article><span>Validade em alerta</span><strong>{summary.expiring}</strong></article>
             </section>
 
             <section className={styles.workspace}>
@@ -273,7 +257,6 @@ export default function AdminEstoquePage() {
                   <label><span>Quantidade atual</span><input required min="0" step="0.001" type="number" value={ingredientDraft.availableQuantity} onChange={(e) => setIngredientDraft({ ...ingredientDraft, availableQuantity: e.target.value })} /></label>
                   <label><span>Estoque minimo</span><input required min="0" step="0.001" type="number" value={ingredientDraft.minimumQuantity} onChange={(e) => setIngredientDraft({ ...ingredientDraft, minimumQuantity: e.target.value })} /></label>
                   <label><span>Custo unitario</span><input required min="0" step="0.01" type="number" value={ingredientDraft.unitCost} onChange={(e) => setIngredientDraft({ ...ingredientDraft, unitCost: e.target.value })} /></label>
-                  <label><span>Validade</span><input type="date" value={ingredientDraft.expiresAt} onChange={(e) => setIngredientDraft({ ...ingredientDraft, expiresAt: e.target.value })} /></label>
                 </div>
                 <button className={styles.primaryButton} disabled={saving}>{saving ? "Salvando..." : editingId ? "Salvar alteracoes" : "Cadastrar item"}</button>
               </form>
@@ -293,19 +276,22 @@ export default function AdminEstoquePage() {
             </section>
 
             <section className={styles.stockPanel}>
-              <header><h2>Itens em estoque</h2><p>Saldo, validade e movimentacoes recentes.</p></header>
+              <header><h2>Itens em estoque</h2><p>Saldo e movimentacoes recentes.</p></header>
               <div className={styles.stockGrid}>
                 {ingredients.map((item) => {
                   const low = numberValue(item.availableQuantity) <= numberValue(item.minimumQuantity);
-                  const expiry = expiryState(item.expiresAt);
                   return (
                     <article key={item.id} className={selectedId === item.id ? styles.selectedItem : ""} onClick={() => setSelectedId(item.id)}>
                       <div className={styles.itemHead}><div><h3>{item.name}</h3><span>{item.unit}</span></div><strong className={low ? styles.alert : ""}>{formatQuantity(item.availableQuantity, item.unit)}</strong></div>
-                      <div className={styles.itemMeta}><span>Minimo: {formatQuantity(item.minimumQuantity, item.unit)}</span><span className={styles[expiry]}>Validade: {formatDate(item.expiresAt)}</span></div>
+                      <div className={styles.itemMeta}><span>Minimo: {formatQuantity(item.minimumQuantity, item.unit)}</span></div>
                       {low ? <p className={styles.warning}>Quantidade no limite ou abaixo do minimo.</p> : null}
                       <div className={styles.history}>
                         {(item.movements ?? []).slice(0, 4).map((movement) => (
-                          <div key={movement.id}><span data-type={movement.type}>{movement.type === "ENTRY" ? "Entrada" : "Saida"}</span><strong>{formatQuantity(movement.quantity, item.unit)}</strong><small>{formatDate(movement.occurredAt)}</small></div>
+                          <div key={movement.id}>
+                            <span data-type={movement.type}>{movement.type === "ENTRY" ? "Entrada" : "Saida"}</span>
+                            <strong>{formatQuantity(movement.quantity, item.unit)}</strong>
+                            <small>{formatDateTime(movement.occurredAt)}</small>
+                          </div>
                         ))}
                         {!item.movements?.length ? <p>Sem movimentacoes registradas.</p> : null}
                       </div>
