@@ -28,9 +28,9 @@
 
 ## Sobre
 
-**Marie Claire Doceria** e uma aplicacao full-stack para apresentar produtos de uma doceria e facilitar encomendas. O cliente pode navegar pelo catalogo, pesquisar produtos, adicionar itens ao carrinho e iniciar o pedido pelo WhatsApp.
+**Marie Claire Doceria** e uma aplicacao full-stack para apresentar produtos de uma doceria, facilitar encomendas e operar uma area administrativa. O cliente pode navegar pelo catalogo, pesquisar produtos, adicionar itens ao carrinho, registrar checkout autenticado e iniciar o pedido pelo WhatsApp.
 
-O projeto tambem possui base administrativa no back-end, mas as funcionalidades completas de dashboard, ingredientes, metricas e operacoes internas foram adiadas para uma etapa futura. No front-end, a rota administrativa deve permanecer como tela provisoria.
+O projeto tambem possui painel administrativo com dashboard, controle de pedidos, gerenciamento de produtos e controle de estoque de ingredientes.
 
 ---
 
@@ -74,9 +74,12 @@ O projeto tambem possui base administrativa no back-end, mas as funcionalidades 
 - Contato.
 - Nossa Historia.
 
-### Area Administrativa Provisoria
+### Area Administrativa
 
-- Rota administrativa preservada para evolucao futura.
+- Dashboard com metricas de pedidos, receita, lucro, produtos, clientes e estoque baixo.
+- Controle de pedidos com filtro por status, confirmacao, cancelamento e contato via WhatsApp.
+- Gerenciamento de produtos com cadastro, edicao, remocao, categoria, disponibilidade, imagem e custo unitario.
+- Controle de estoque de ingredientes com quantidade disponivel, minimo, custo unitario, entradas, saidas e alerta de baixo estoque.
 
 ---
 
@@ -90,9 +93,11 @@ O projeto tambem possui base administrativa no back-end, mas as funcionalidades 
 | Funcional | Detalhe de produto |
 | Funcional | Carrinho local |
 | Funcional | Pedido pelo WhatsApp |
-| Parcial | Registro de checkout no back-end |
-| Provisorio | Dashboard/admin |
-| Adiado | Ingredientes, metricas e CRUDs administrativos completos |
+| Funcional | Registro de checkout no back-end |
+| Funcional | Dashboard/admin |
+| Funcional | Controle de pedidos |
+| Funcional | Gerenciamento de produtos |
+| Funcional | Controle de estoque de ingredientes |
 
 ---
 
@@ -109,9 +114,10 @@ O projeto tambem possui base administrativa no back-end, mas as funcionalidades 
 
 ### Administradora
 
-- Tera acesso a area administrativa em versoes futuras.
-- Futuramente podera gerenciar produtos, ingredientes, vendas, avaliacoes e metricas.
-- No escopo atual, a rota administrativa fica reservada como implementacao futura.
+- Acessa a area administrativa.
+- Consulta dashboard, metricas e alertas de estoque.
+- Gerencia produtos, pedidos e ingredientes.
+- Confirma, cancela e acompanha status de pedidos.
 
 ---
 
@@ -186,7 +192,6 @@ https://www.figma.com/design/0tXtxwWath1zM6sR7BZ160/Marie-Claire---Doceria---Des
 MarieClaire-Doceria/
   Docs/
     casosdeuso.puml
-    casosdeuso.pdf
     diagrama-classes-backend.puml
   back-end/
     prisma/
@@ -370,10 +375,9 @@ http://localhost:3333/api/v1
 ## Documentacao
 
 - Diagrama de casos de uso: `Docs/casosdeuso.puml`
-- PDF de casos de uso: `Docs/casosdeuso.pdf`
 - Diagrama de classes do back-end atual: `Docs/diagrama-classes-backend.puml`
 
-O diagrama de classes considera os modulos em uso no escopo atual: autenticacao, usuarios, catalogo, avaliacoes publicas e checkout/pedidos. Ele nao inclui o dashboard nem os CRUDs administrativos adiados.
+O diagrama de classes considera os modulos em uso no escopo atual: autenticacao, usuarios, catalogo, avaliacoes, checkout/pedidos, dashboard administrativo, gerenciamento de produtos e controle de estoque.
 
 ---
 
