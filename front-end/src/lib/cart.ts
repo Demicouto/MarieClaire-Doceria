@@ -8,6 +8,10 @@ export type CartItem = {
 };
 
 const CART_KEY = "marieclaire.cart";
+const EMPTY_CART: CartItem[] = [];
+
+let lastCartRaw: string | null = null;
+let lastCartSnapshot: CartItem[] = EMPTY_CART;
 
 function emitCartUpdated(detail?: { action?: string; item?: CartItem }) {
   window.dispatchEvent(new CustomEvent("marieclaire-cart-updated", { detail }));
@@ -23,6 +27,45 @@ export function getCartItems(): CartItem[] {
   } catch {
     return [];
   }
+}
+
+export function getCartSnapshot(): CartItem[] {
+  if (typeof window === "undefined") {
+    return EMPTY_CART;
+  }
+
+  const rawCart = localStorage.getItem(CART_KEY) ?? "[]";
+  if (rawCart === lastCartRaw) {
+    return lastCartSnapshot;
+  }
+
+  lastCartRaw = rawCart;
+
+  try {
+    lastCartSnapshot = JSON.parse(rawCart) as CartItem[];
+  } catch {
+    lastCartSnapshot = EMPTY_CART;
+  }
+
+  return lastCartSnapshot;
+}
+
+export function getServerCartSnapshot(): CartItem[] {
+  return EMPTY_CART;
+}
+
+export function subscribeToCart(listener: () => void) {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  window.addEventListener("marieclaire-cart-updated", listener);
+  window.addEventListener("storage", listener);
+
+  return () => {
+    window.removeEventListener("marieclaire-cart-updated", listener);
+    window.removeEventListener("storage", listener);
+  };
 }
 
 export function saveCartItems(items: CartItem[]) {

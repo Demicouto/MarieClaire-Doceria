@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import DynamicImage from "@/components/DynamicImage";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -9,9 +9,10 @@ import {
   buildWhatsappLink,
   cartTotal,
   clearCart,
-  getCartItems,
+  getCartSnapshot,
+  getServerCartSnapshot,
   removeCartItem,
-  type CartItem,
+  subscribeToCart,
   updateCartItemQuantity,
 } from "@/lib/cart";
 import { formatCurrency } from "@/lib/api";
@@ -20,35 +21,23 @@ import { getStoredUser } from "@/store/authStore";
 import styles from "./carrinho.module.css";
 
 export default function CarrinhoPage() {
-  const [items, setItems] = useState<CartItem[]>(() => getCartItems());
+  const items = useSyncExternalStore(subscribeToCart, getCartSnapshot, getServerCartSnapshot);
   const [showClearModal, setShowClearModal] = useState(false);
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const [profileRequired, setProfileRequired] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
   const total = useMemo(() => cartTotal(items), [items]);
 
-  function refreshCart() {
-    setItems(getCartItems());
-  }
-
-  useEffect(() => {
-    window.addEventListener("marieclaire-cart-updated", refreshCart);
-    return () => window.removeEventListener("marieclaire-cart-updated", refreshCart);
-  }, []);
-
   function updateQuantity(id: string, quantity: number) {
     updateCartItemQuantity(id, quantity);
-    refreshCart();
   }
 
   function removeItem(id: string) {
     removeCartItem(id);
-    refreshCart();
   }
 
   function confirmClearCart() {
     clearCart();
-    setItems([]);
     setShowClearModal(false);
   }
 
@@ -82,7 +71,6 @@ export default function CarrinhoPage() {
 
       window.open(buildWhatsappLink(items), "_blank", "noopener,noreferrer");
       clearCart();
-      setItems([]);
     } catch (error) {
       setCheckoutMessage(error instanceof Error ? error.message : "Nao foi possivel registrar o pedido.");
     } finally {

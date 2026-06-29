@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { formatCurrency, formatDate } from "@/lib/api";
 import { listMyOrders, orderStatusLabel, type OrderHistoryItem } from "@/services/orders";
-import { clearSession, getCurrentUser, getStoredUser, setStoredUser, updateCurrentUser, type StoredUser } from "@/store/authStore";
+import { clearSession, getCurrentUser, setStoredUser, updateCurrentUser, type StoredUser } from "@/store/authStore";
 import styles from "./perfil.module.css";
 
 type ProfileDraft = {
@@ -35,10 +35,11 @@ function getProfileDraft(user: StoredUser | null): ProfileDraft {
 }
 
 export default function PerfilPage() {
-  const [user, setUser] = useState<StoredUser | null>(() => getStoredUser());
-  const [draft, setDraft] = useState<ProfileDraft>(() => getProfileDraft(getStoredUser()));
+  const [user, setUser] = useState<StoredUser | null>(null);
+  const [draft, setDraft] = useState<ProfileDraft>(defaultDraft);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [profileReady, setProfileReady] = useState(false);
   const [orders, setOrders] = useState<OrderHistoryItem[]>([]);
   const [ordersMessage, setOrdersMessage] = useState("");
 
@@ -51,6 +52,8 @@ export default function PerfilPage() {
         setDraft(getProfileDraft(profile));
       } catch {
         setMessage("Nao foi possivel sincronizar o perfil agora.");
+      } finally {
+        setProfileReady(true);
       }
     }
 
@@ -59,7 +62,7 @@ export default function PerfilPage() {
 
   useEffect(() => {
     async function loadOrders() {
-      if (!getStoredUser()) return;
+      if (!user) return;
 
       try {
         setOrders(await listMyOrders());
@@ -69,14 +72,15 @@ export default function PerfilPage() {
     }
 
     void loadOrders();
-  }, []);
+  }, [user]);
 
   function logout() {
     clearSession();
     setUser(null);
+    setOrders([]);
   }
 
-  function updateDraft(field: keyof ProfileDraft, value: string | boolean) {
+  function updateDraft(field: keyof ProfileDraft, value: string) {
     setDraft((current) => ({ ...current, [field]: value }));
     setMessage("");
   }
@@ -229,6 +233,12 @@ export default function PerfilPage() {
                 )}
               </section>
             </>
+          ) : !profileReady ? (
+            <section className={styles.emptyState}>
+              <span>MC</span>
+              <h2>Carregando perfil</h2>
+              <p>Estamos sincronizando seus dados para exibir sua conta.</p>
+            </section>
           ) : (
             <section className={styles.emptyState}>
               <span>MC</span>

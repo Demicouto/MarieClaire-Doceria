@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import DynamicImage from "@/components/DynamicImage";
 import {
   cartTotal,
   clearCart,
-  getCartItems,
+  getCartSnapshot,
+  getServerCartSnapshot,
   removeCartItem,
+  subscribeToCart,
   type CartItem,
   updateCartItemQuantity,
 } from "@/lib/cart";
@@ -17,16 +19,15 @@ import styles from "./floating-cart.module.css";
 type CartEvent = CustomEvent<{ action?: string; item?: CartItem }>;
 
 export default function FloatingCart() {
-  const [items, setItems] = useState<CartItem[]>(() => getCartItems());
+  const items = useSyncExternalStore(subscribeToCart, getCartSnapshot, getServerCartSnapshot);
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState("");
   const total = useMemo(() => cartTotal(items), [items]);
   const count = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items]);
 
   useEffect(() => {
-    function refreshCart(event: Event) {
+    function showAddedToast(event: Event) {
       const cartEvent = event as CartEvent;
-      setItems(getCartItems());
 
       if (cartEvent.detail?.action === "add" && cartEvent.detail.item) {
         setOpen(true);
@@ -35,23 +36,20 @@ export default function FloatingCart() {
       }
     }
 
-    window.addEventListener("marieclaire-cart-updated", refreshCart);
-    return () => window.removeEventListener("marieclaire-cart-updated", refreshCart);
+    window.addEventListener("marieclaire-cart-updated", showAddedToast);
+    return () => window.removeEventListener("marieclaire-cart-updated", showAddedToast);
   }, []);
 
   function updateQuantity(id: string, quantity: number) {
     updateCartItemQuantity(id, quantity);
-    setItems(getCartItems());
   }
 
   function removeItem(id: string) {
     removeCartItem(id);
-    setItems(getCartItems());
   }
 
   function clearItems() {
     clearCart();
-    setItems([]);
   }
 
   return (
