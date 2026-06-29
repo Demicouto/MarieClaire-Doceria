@@ -29,6 +29,7 @@ export default function FloatingCart() {
       setItems(getCartItems());
 
       if (cartEvent.detail?.action === "add" && cartEvent.detail.item) {
+        setOpen(true);
         setToast(`${cartEvent.detail.item.name} adicionado ao carrinho`);
         window.setTimeout(() => setToast(""), 2600);
       }

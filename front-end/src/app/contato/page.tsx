@@ -20,7 +20,7 @@ export default function ContatoPage() {
           </div>
           <h1 className={styles.title}>Vamos adoçar seu dia?</h1>
           <p className={styles.subtitle}>
-            Fale conosco, para duvidas encomendas parcerias ou qualquer mensagem especial
+            Fale conosco, para dúvidas encomendas parcerias ou qualquer mensagem especial
           </p>
         </section>
 
@@ -70,7 +70,7 @@ export default function ContatoPage() {
             />
             <h3 className={styles.cardTitle}>Email</h3>
             <p className={styles.cardInfo}>contato.marieclairepe@gmail.com</p>
-            <p className={styles.cardSubInfoInter}>Respondemos em ate 4h</p>
+            <p className={styles.cardSubInfoInter}>Respondemos em até 4h</p>
           </div>
         </section>
       </main>

@@ -14,8 +14,7 @@ export const createIngredientSchema = z.object({
     unit: z.string().min(1).max(20),
     availableQuantity: z.coerce.number().nonnegative(),
     minimumQuantity: z.coerce.number().nonnegative().optional(),
-    unitCost: money,
-    expiresAt: z.coerce.date().nullable().optional()
+    unitCost: money
   })
 });
 

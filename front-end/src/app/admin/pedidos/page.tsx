@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import { formatCurrency } from "@/lib/api";
 import { listAdminSales, updateAdminSaleStatus, type AdminSale } from "@/services/admin";
 import { getCurrentUser, type StoredUser } from "@/store/authStore";
@@ -158,20 +158,7 @@ export default function AdminPedidosPage() {
 
   return (
     <main className={styles.page}>
-      <aside className={styles.sidebar} aria-label="Navegacao admin">
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-
-        <nav className={styles.sideNav}>
-          <Link href="/admin">Dashboard</Link>
-          <Link className={styles.activeNav} href="/admin/pedidos">Pedidos</Link>
-          <Link href="/admin/produtos">Produtos</Link>
-          <Link href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="pedidos" />
 
       <section className={styles.content}>
         <header className={styles.topbar}>

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import { formatCurrency } from "@/lib/api";
 import {
   getAdminSummary,
@@ -118,7 +118,7 @@ export default function AdminPage() {
         setIngredients(ingredientsData);
       } catch (error) {
         if (!active) return;
-        setMessage(error instanceof Error ? error.message : "Nao foi possivel carregar o painel admin.");
+        setMessage(error instanceof Error ? error.message : "Não foi possível carregar o painel admin.");
       } finally {
         if (active) {
           setLoading(false);
@@ -183,20 +183,7 @@ export default function AdminPage() {
 
   return (
     <main className={styles.adminPage}>
-      <aside className={styles.sidebar} aria-label="Navegacao admin">
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-
-        <nav className={styles.sideNav}>
-          <a href="#dashboard">Dashboard</a>
-          <Link href="/admin/pedidos">Pedidos</Link>
-          <Link href="/admin/produtos">Produtos</Link>
-          <Link href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="dashboard" />
 
       <section className={styles.content}>
         <header className={styles.topbar}>
@@ -367,7 +354,7 @@ export default function AdminPage() {
                           <div className={styles.stockBar} aria-hidden="true">
                             <span style={{ width: `${progress}%` }} />
                           </div>
-                          <p>Custo unitario: {formatCurrency(ingredient.unitCost)}</p>
+                          <p>Custo unitário: {formatCurrency(ingredient.unitCost)}</p>
                         </article>
                       );
                     })}

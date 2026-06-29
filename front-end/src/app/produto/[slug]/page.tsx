@@ -4,6 +4,7 @@ import DynamicImage from "@/components/DynamicImage";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
+import FloatingCart from "@/features/cart/components/FloatingCart";
 import { apiFetch, formatCurrency, formatDate, type ApiProduct } from "@/lib/api";
 import styles from "./produto.module.css";
 
@@ -88,6 +89,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           )}
         </section>
       </main>
+      <FloatingCart />
       <Footer />
     </>
   );

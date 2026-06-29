@@ -4,8 +4,6 @@ import Link from "next/link";
 const institutionalLinks = [
   { label: "Quem Somos", href: "/nossahistoria" },
   { label: "Contato", href: "/contato" },
-  { label: "Politica de Entrega", href: "#" },
-  { label: "Troca e Devolucoes", href: "#" },
 ];
 
 const productLinks = [
@@ -61,7 +59,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="footerInstitutional">
             <h3>institucional</h3>
             <ul>
               {institutionalLinks.map((item) => (

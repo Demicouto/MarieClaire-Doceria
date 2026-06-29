@@ -78,6 +78,7 @@ a {
   align-items: center;
   gap: 14px;
   border: 1px solid #733b39;
+  border-radius: 12px;
   background: #fff;
   min-height: 40px;
   padding: 0 20px;
@@ -118,9 +119,10 @@ a {
 }
 
 .primaryNav {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: clamp(56px, 8vw, 140px);
   min-height: 48px;
   padding: 0 var(--page-x);
   background: #faf8f4;
@@ -157,6 +159,10 @@ a {
   width: 342px;
   max-width: 100%;
   filter: grayscale(1) brightness(2.5);
+}
+
+.footerInstitutional {
+  padding-left: clamp(32px, 4vw, 72px);
 }
 
 .footer h3 {
@@ -250,14 +256,18 @@ a {
   }
 
   .primaryNav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 4px;
+    flex-wrap: wrap;
+    gap: 18px 48px;
     padding-top: 8px;
     padding-bottom: 8px;
   }
 
   .footerGrid {
     grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .footerInstitutional {
+    padding-left: 0;
   }
 }
 
@@ -279,7 +289,7 @@ a {
   }
 
   .primaryNav {
-    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
   }
 
   .primaryNav a {

@@ -160,7 +160,7 @@ export default function CarrinhoPage() {
           <div className={styles.modalOverlay} role="presentation">
             <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="clear-cart-title">
               <h2 id="clear-cart-title">Remover todos os itens?</h2>
-              <p>Essa acao limpa o carrinho atual. Voce pode adicionar os produtos novamente pelo catalogo.</p>
+              <p>Essa ação limpa o carrinho atual. Voce pode adicionar os produtos novamente pelo catálogo.</p>
               <div>
                 <button type="button" onClick={confirmClearCart}>
                   Sim, limpar carrinho

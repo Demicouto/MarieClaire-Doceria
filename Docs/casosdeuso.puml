@@ -1,68 +1,118 @@
 @startuml
 left to right direction
+title Marie Claire Doceria - Diagrama de casos de uso atual
 
 actor Visitante
 actor "Cliente autenticado" as Cliente
 actor Administradora
+actor "WhatsApp" as WhatsApp
 
 Cliente --|> Visitante
 Administradora --|> Cliente
 
 rectangle "Marie Claire Doceria" {
-  Visitante --> (Acessar Home)
-  Visitante --> (Ver Catalogo)
-  Visitante --> (Buscar Produto)
-  Visitante --> (Visualizar Produto)
-  Visitante --> (Ver Nossa Historia)
-  Visitante --> (Ver Contato)
-  Visitante --> (Criar Cadastro)
-  Visitante --> (Fazer Login)
-  Visitante --> (Adicionar Produto ao Carrinho)
-  Visitante --> (Editar Carrinho)
+  package "Loja publica" {
+    Visitante --> (Acessar Home)
+    Visitante --> (Ver Catalogo)
+    Visitante --> (Filtrar por Categoria)
+    Visitante --> (Buscar Produto)
+    Visitante --> (Visualizar Produto)
+    Visitante --> (Ver Avaliacoes)
+    Visitante --> (Ver Nossa Historia)
+    Visitante --> (Ver Contato)
+    Visitante --> (Criar Cadastro)
+    Visitante --> (Fazer Login)
+  }
 
-  Cliente --> (Ver Perfil)
-  Cliente --> (Atualizar Perfil)
-  Cliente --> (Finalizar Pedido pelo WhatsApp)
-  Cliente --> (Consultar Meus Pedidos)
+  package "Carrinho e compra" {
+    Visitante --> (Adicionar Produto ao Carrinho)
+    Visitante --> (Abrir Sidebar do Carrinho)
+    Visitante --> (Editar Carrinho)
+    Cliente --> (Finalizar Pedido)
 
-  Administradora --> (Acessar Dashboard Provisorio)
-  Administradora --> (Gerenciar Produtos)
-  Administradora --> (Gerenciar Ingredientes e Estoque)
-  Administradora --> (Gerenciar Pedidos)
-  Administradora --> (Visualizar Relatorios de Vendas)
+    (Adicionar Produto ao Carrinho) ..> (Abrir Sidebar do Carrinho) : <<include>>
+    (Editar Carrinho) ..> (Alterar Quantidade) : <<include>>
+    (Editar Carrinho) ..> (Remover Produto do Carrinho) : <<include>>
+    (Finalizar Pedido) ..> (Fazer Login) : <<include>>
+    (Finalizar Pedido) ..> (Validar Nome e Telefone) : <<include>>
+    (Finalizar Pedido) ..> (Registrar Checkout) : <<include>>
+    (Finalizar Pedido) ..> (Abrir WhatsApp com Pedido) : <<include>>
+    WhatsApp <-- (Abrir WhatsApp com Pedido)
+  }
 
-  (Ver Catalogo) ..> (Buscar Produto) : <<include>>
-  (Ver Catalogo) ..> (Visualizar Produto) : <<extend>>
+  package "Conta do cliente" {
+    Cliente --> (Ver Perfil)
+    Cliente --> (Atualizar Perfil)
+    Cliente --> (Consultar Meus Pedidos)
 
-  (Editar Carrinho) ..> (Alterar Quantidade) : <<include>>
-  (Editar Carrinho) ..> (Remover Produto do Carrinho) : <<include>>
+    (Atualizar Perfil) ..> (Editar Nome) : <<include>>
+    (Atualizar Perfil) ..> (Editar Telefone) : <<include>>
+    (Atualizar Perfil) ..> (Editar Observacoes) : <<include>>
+    (Consultar Meus Pedidos) ..> (Ver Status do Pedido) : <<include>>
+  }
 
-  (Finalizar Pedido pelo WhatsApp) ..> (Fazer Login) : <<include>>
-  (Finalizar Pedido pelo WhatsApp) ..> (Registrar Checkout) : <<include>>
-  (Finalizar Pedido pelo WhatsApp) ..> (Abrir WhatsApp com Pedido) : <<include>>
+  package "Painel administrativo" {
+    Administradora --> (Acessar Dashboard Admin)
+    Administradora --> (Gerenciar Pedidos)
+    Administradora --> (Gerenciar Produtos)
+    Administradora --> (Controlar Estoque)
+    Administradora --> (Acessar Perfil)
+    Administradora --> (Acessar Loja)
 
-  (Gerenciar Produtos) ..> (Cadastrar Produto) : <<include>>
-  (Gerenciar Produtos) ..> (Editar Produto) : <<include>>
-  (Gerenciar Produtos) ..> (Desativar Produto) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Pedidos do Dia) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Pedidos Pendentes) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Receita Total) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Lucro Total) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Ultimas Vendas) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Top 5 Produtos) : <<include>>
+    (Acessar Dashboard Admin) ..> (Consultar Estoque Baixo) : <<include>>
 
-  (Gerenciar Ingredientes e Estoque) ..> (Cadastrar Ingrediente) : <<include>>
-  (Gerenciar Ingredientes e Estoque) ..> (Atualizar Estoque) : <<include>>
-  (Gerenciar Ingredientes e Estoque) ..> (Consultar Insumos em Baixa) : <<include>>
+    (Gerenciar Pedidos) ..> (Listar Pedidos) : <<include>>
+    (Gerenciar Pedidos) ..> (Filtrar Pedidos por Status) : <<include>>
+    (Gerenciar Pedidos) ..> (Visualizar Cliente do Pedido) : <<include>>
+    (Gerenciar Pedidos) ..> (Ver Forma de Pagamento) : <<include>>
+    (Gerenciar Pedidos) ..> (Alterar Status do Pedido) : <<include>>
+    (Gerenciar Pedidos) ..> (Confirmar Pedido) : <<include>>
+    (Gerenciar Pedidos) ..> (Cancelar Pedido) : <<include>>
+    (Gerenciar Pedidos) ..> (Abrir WhatsApp do Cliente) : <<include>>
+    WhatsApp <-- (Abrir WhatsApp do Cliente)
 
-  (Gerenciar Pedidos) ..> (Visualizar Pedidos) : <<include>>
-  (Gerenciar Pedidos) ..> (Atualizar Status do Pedido) : <<include>>
+    (Gerenciar Produtos) ..> (Cadastrar Produto) : <<include>>
+    (Gerenciar Produtos) ..> (Editar Produto) : <<include>>
+    (Gerenciar Produtos) ..> (Remover Produto) : <<include>>
+    (Gerenciar Produtos) ..> (Definir Categoria) : <<include>>
+    (Gerenciar Produtos) ..> (Definir Disponibilidade) : <<include>>
+    (Gerenciar Produtos) ..> (Alterar Custo Unitario) : <<include>>
+    (Gerenciar Produtos) ..> (Adicionar Imagem do Produto) : <<include>>
 
-  (Visualizar Relatorios de Vendas) ..> (Consultar Faturamento) : <<include>>
-  (Visualizar Relatorios de Vendas) ..> (Consultar Produtos Mais Vendidos) : <<include>>
+    (Controlar Estoque) ..> (Cadastrar Ingrediente) : <<include>>
+    (Controlar Estoque) ..> (Editar Ingrediente) : <<include>>
+    (Controlar Estoque) ..> (Remover Ingrediente) : <<include>>
+    (Controlar Estoque) ..> (Registrar Entrada de Estoque) : <<include>>
+    (Controlar Estoque) ..> (Registrar Saida de Estoque) : <<include>>
+    (Controlar Estoque) ..> (Consultar Alerta de Estoque Baixo) : <<include>>
+  }
 }
 
-note right of (Acessar Dashboard Provisorio)
-  Rota mantida para implementacao futura.
+note right of (Consultar Receita Total)
+  Pedidos cancelados nao entram
+  nos totais de receita, custo e lucro.
 end note
 
-note bottom of Administradora
-  Os casos de gerenciamento representam funcionalidades
-  planejadas para a area administrativa.
+note right of (Controlar Estoque)
+  O controle de validade foi removido.
+  O sistema controla quantidade, minimo,
+  custo unitario e movimentacoes.
+end note
+
+note bottom of (Atualizar Perfil)
+  A tela de perfil atual edita apenas
+  nome, telefone e observacoes.
+end note
+
+note bottom of (Abrir WhatsApp do Cliente)
+  A mensagem predefinida e:
+  "pedido confirmado, aguarde novas instrucoes"
 end note
 
 @enduml

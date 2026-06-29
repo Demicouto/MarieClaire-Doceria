@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import { apiRequest, formatCurrency, type ApiCategory } from "@/lib/api";
 import {
   createAdminProduct,
@@ -19,6 +19,7 @@ type ProductDraft = {
   name: string;
   description: string;
   price: string;
+  costPrice: string;
   imageUrl: string;
   categoryId: string;
   available: boolean;
@@ -28,6 +29,7 @@ const emptyDraft: ProductDraft = {
   name: "",
   description: "",
   price: "",
+  costPrice: "",
   imageUrl: "",
   categoryId: "",
   available: true,
@@ -38,6 +40,7 @@ function toDraft(product: AdminProduct): ProductDraft {
     name: product.name,
     description: product.description ?? "",
     price: String(product.price),
+    costPrice: String(product.costPrice ?? 0),
     imageUrl: product.imageUrl ?? "",
     categoryId: product.category?.id ?? "",
     available: product.active && product.stockStatus !== "UNAVAILABLE",
@@ -151,6 +154,7 @@ export default function AdminProdutosPage() {
       name: draft.name.trim(),
       description: draft.description.trim() || undefined,
       price: Number(draft.price),
+      costPrice: Number(draft.costPrice),
       imageUrl: draft.imageUrl.trim() || undefined,
       categoryId: draft.categoryId,
       active: draft.available,
@@ -170,6 +174,11 @@ export default function AdminProdutosPage() {
 
     if (!Number.isFinite(Number(draft.price)) || Number(draft.price) < 0) {
       setMessage("Informe um preco valido.");
+      return;
+    }
+
+    if (!Number.isFinite(Number(draft.costPrice)) || Number(draft.costPrice) < 0) {
+      setMessage("Informe um custo unitario valido.");
       return;
     }
 
@@ -222,20 +231,7 @@ export default function AdminProdutosPage() {
 
   return (
     <main className={styles.page}>
-      <aside className={styles.sidebar} aria-label="Navegacao admin">
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-
-        <nav className={styles.sideNav}>
-          <Link href="/admin">Dashboard</Link>
-          <Link href="/admin/pedidos">Pedidos</Link>
-          <Link className={styles.activeNav} href="/admin/produtos">Produtos</Link>
-          <Link href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="produtos" />
 
       <section className={styles.content}>
         <header className={styles.topbar}>
@@ -274,7 +270,7 @@ export default function AdminProdutosPage() {
                     <h2>{editingId ? "Editar produto" : "Novo produto"}</h2>
                     <p>Os dados salvos aparecem no catalogo da loja.</p>
                   </div>
-                  {editingId ? <button type="button" onClick={resetForm}>Cancelar edicao</button> : null}
+                  {editingId ? <button type="button" onClick={resetForm}>Cancelar edição</button> : null}
                 </div>
 
                 <div
@@ -299,7 +295,7 @@ export default function AdminProdutosPage() {
                   </label>
 
                   <label>
-                    <span>Preco</span>
+                    <span>Preço</span>
                     <input
                       required
                       min="0"
@@ -311,8 +307,21 @@ export default function AdminProdutosPage() {
                     />
                   </label>
 
+                  <label>
+                    <span>Custo unitário</span>
+                    <input
+                      required
+                      min="0"
+                      step="0.01"
+                      type="number"
+                      value={draft.costPrice}
+                      onChange={(event) => updateDraft("costPrice", event.target.value)}
+                      placeholder="0,00"
+                    />
+                  </label>
+
                   <label className={styles.fullField}>
-                    <span>Descricao</span>
+                    <span>Descrição</span>
                     <textarea
                       maxLength={1000}
                       value={draft.description}
@@ -384,6 +393,7 @@ export default function AdminProdutosPage() {
                         <h3>{product.name}</h3>
                         <p>{product.description || "Sem descricao."}</p>
                         <strong>{formatCurrency(product.price)}</strong>
+                        <small>Custo unitario: {formatCurrency(product.costPrice ?? 0)}</small>
                       </div>
                       <div className={styles.productActions}>
                         <button type="button" onClick={() => startEditing(product)}>Editar</button>

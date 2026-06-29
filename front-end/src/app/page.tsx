@@ -4,6 +4,7 @@ import DynamicImage from "@/components/DynamicImage";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
+import FloatingCart from "@/features/cart/components/FloatingCart";
 import styles from "./home.module.css";
 import { apiFetch, formatCurrency, formatDate, type ApiProduct, type ApiReview } from "@/lib/api";
 
@@ -149,34 +150,39 @@ export default async function Home() {
 
         <section className={styles.productsSection}>
           <h2>Produtos</h2>
-          <div className={styles.productsGrid}>
-            {products.map((product) => (
-              <article key={product.name} className={styles.productCard}>
-                <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"} className={styles.productImageWrap}>
-                  <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
-                </Link>
+          <div className={styles.productViewport}>
+            <div className={styles.productTrack}>
+              {products.map((product) => (
+                <article key={product.name} className={styles.productCard}>
+                  <div className={styles.productImageWrap}>
+                    <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"}>
+                      <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
+                    </Link>
+                    <span className={styles.discountBadge}>-10%</span>
+                    {isProductCard(product) ? (
+                      <AddToCartButton
+                        className={styles.addButton}
+                        product={{
+                          id: product.id,
+                          slug: product.slug,
+                          name: product.name,
+                          image: product.image,
+                          unitPrice: product.unitPrice,
+                        }}
+                      />
+                    ) : null}
+                  </div>
 
-                <div className={styles.productInfo}>
-                  <h3>{product.name}</h3>
-                  <p className={styles.priceWrap}>
-                    <span className={styles.price}>{product.price}</span>
-                    {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
-                  </p>
-                  {isProductCard(product) ? (
-                    <AddToCartButton
-                      className={styles.cardButton}
-                      product={{
-                        id: product.id,
-                        slug: product.slug,
-                        name: product.name,
-                        image: product.image,
-                        unitPrice: product.unitPrice,
-                      }}
-                    />
-                  ) : null}
-                </div>
-              </article>
-            ))}
+                  <div className={styles.productInfo}>
+                    <h3>{product.name}</h3>
+                    <p className={styles.priceWrap}>
+                      <span className={styles.price}>{product.price}</span>
+                      {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
           <Link className={styles.ctaLink} href="/catalogo">
             VOU APROVEITAR
@@ -242,6 +248,7 @@ export default async function Home() {
           <p className={styles.storyText}>Publique um Stories nos marcando!</p>
         </section>
       </main>
+      <FloatingCart />
       <Footer />
     </>
   );
