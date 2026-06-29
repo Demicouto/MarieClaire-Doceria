@@ -13,28 +13,15 @@ type ProfileDraft = {
   name: string;
   email: string;
   phone: string;
-  birthday: string;
-  favorite: string;
   notes: string;
-  newsletter: boolean;
-  whatsapp: boolean;
 };
 
 const defaultDraft: ProfileDraft = {
   name: "",
   email: "",
   phone: "",
-  birthday: "",
-  favorite: "",
   notes: "",
-  newsletter: true,
-  whatsapp: false,
 };
-
-function normalizeDate(value: string | null | undefined) {
-  if (!value) return "";
-  return value.slice(0, 10);
-}
 
 function getProfileDraft(user: StoredUser | null): ProfileDraft {
   if (!user) return defaultDraft;
@@ -42,11 +29,7 @@ function getProfileDraft(user: StoredUser | null): ProfileDraft {
     ...defaultDraft,
     name: user.name ?? "",
     phone: user.phone ?? "",
-    birthday: normalizeDate(user.birthday),
-    favorite: user.favorite ?? "",
     notes: user.notes ?? "",
-    newsletter: user.newsletter ?? true,
-    whatsapp: user.whatsapp ?? false,
     email: user.email,
   };
 }
@@ -109,11 +92,7 @@ export default function PerfilPage() {
       const updatedUser = await updateCurrentUser({
         name: draft.name || null,
         phone: draft.phone || null,
-        birthday: draft.birthday || null,
-        favorite: draft.favorite || null,
         notes: draft.notes || null,
-        newsletter: draft.newsletter,
-        whatsapp: draft.whatsapp,
       });
 
       const updatedDraft = getProfileDraft(updatedUser);
@@ -138,7 +117,7 @@ export default function PerfilPage() {
           <div>
             <span>Minha conta</span>
             <h1>Seu perfil Marie Claire</h1>
-            <p>Atualize seus dados para agilizar encomendas e receber novidades do jeito certo.</p>
+            <p>Atualize seus dados para agilizar encomendas e identificar seus pedidos.</p>
           </div>
         </section>
 
@@ -165,14 +144,6 @@ export default function PerfilPage() {
                   <div>
                     <span>Telefone</span>
                     <strong>{draft.phone || "Nao informado"}</strong>
-                  </div>
-                  <div>
-                    <span>Favorito</span>
-                    <strong>{draft.favorite || "Ainda nao escolhido"}</strong>
-                  </div>
-                  <div>
-                    <span>Contato</span>
-                    <strong>{draft.whatsapp ? "WhatsApp" : draft.newsletter ? "Email" : "Nao definido"}</strong>
                   </div>
                 </div>
               </aside>
@@ -214,26 +185,6 @@ export default function PerfilPage() {
                     />
                   </label>
 
-                  <label>
-                    <span>Aniversario</span>
-                    <input
-                      value={draft.birthday}
-                      onChange={(event) => updateDraft("birthday", event.target.value)}
-                      type="date"
-                    />
-                  </label>
-
-                  <label>
-                    <span>Produto favorito</span>
-                    <select value={draft.favorite} onChange={(event) => updateDraft("favorite", event.target.value)}>
-                      <option value="">Escolha uma opcao</option>
-                      <option value="brownie">Brownie</option>
-                      <option value="cookie">Cookie</option>
-                      <option value="brigadeiro">Brigadeiro</option>
-                      <option value="cupcake">Cupcake</option>
-                    </select>
-                  </label>
-
                   <label className={styles.full}>
                     <span>Observacoes para encomendas</span>
                     <textarea
@@ -241,26 +192,6 @@ export default function PerfilPage() {
                       onChange={(event) => updateDraft("notes", event.target.value)}
                       placeholder="Ex.: alergias, melhor horario para contato, preferencias..."
                     />
-                  </label>
-                </div>
-
-                <div className={styles.preferences}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={draft.newsletter}
-                      onChange={(event) => updateDraft("newsletter", event.target.checked)}
-                    />
-                    <span>Receber novidades e lancamentos por email</span>
-                  </label>
-
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={draft.whatsapp}
-                      onChange={(event) => updateDraft("whatsapp", event.target.checked)}
-                    />
-                    <span>Receber avisos de encomenda pelo WhatsApp</span>
                   </label>
                 </div>
               </form>

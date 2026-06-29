@@ -91,11 +91,7 @@ export async function getCurrentUser() {
 export async function updateCurrentUser(input: {
   name: string | null;
   phone: string | null;
-  birthday: string | null;
-  favorite: string | null;
   notes: string | null;
-  newsletter: boolean;
-  whatsapp: boolean;
 }) {
   const updatedUser = await apiRequest<StoredUser>("/auth/me", {
     method: "PATCH",
