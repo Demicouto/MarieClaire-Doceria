@@ -199,34 +199,61 @@
   line-height: 66.88px;
 }
 
-.productsGrid {
+.productViewport {
   margin-top: 48px;
+  overflow: hidden;
+}
+
+.productTrack {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 370px);
+  gap: 30px;
+  width: max-content;
+  margin-inline: auto;
 }
 
 .productCard {
   background: #f5f1e9;
-  border: 1px solid rgba(110, 82, 38, 0.15);
 }
 
 .productImageWrap {
-  height: 320px;
+  position: relative;
+  height: 493.33px;
   overflow: hidden;
 }
 
+.productImageWrap a,
 .productImageWrap img {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.productImageWrap img {
   object-fit: cover;
+}
+
+.discountBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #34322e;
+  color: #ffffff;
+  padding: 3px 9px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.0174em;
+  text-transform: uppercase;
 }
 
 .productInfo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px 14px 18px;
+  gap: 4px;
+  padding: 19px 15px 15px;
   text-align: center;
 }
 
@@ -242,40 +269,55 @@
 }
 
 .priceWrap {
-  margin: 0;
+  margin: 2px 0 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 0;
 }
 
 .price {
   font-family: "Roboto Condensed", sans-serif;
   font-weight: 700;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 23px;
+  line-height: 35px;
   color: #d63a2f;
 }
 
-.cardButton {
-  margin: 8px auto 0;
+.addButton {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  min-height: 48px;
   border: 0;
-  background: var(--brand-red);
-  color: #fff;
-  min-height: 38px;
-  padding: 0 14px;
+  background: #ffffff;
+  color: #1f1713;
+  box-shadow: 0 10px 24px rgba(37, 26, 22, 0.14);
   font-family: "Roboto Condensed", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 0.0469em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.addButton:hover,
+.addButton:focus-visible {
+  background: #251a16;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(37, 26, 22, 0.24);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .oldPrice {
   font-family: "Roboto Condensed", sans-serif;
   font-weight: 400;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 18px;
+  line-height: 27px;
   color: #a49274;
   text-decoration: line-through;
 }
@@ -407,13 +449,25 @@
     margin-top: 18px;
   }
 
-  .productsGrid {
+  .productViewport {
     margin-top: 28px;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .productTrack {
+    grid-auto-columns: minmax(240px, calc(100vw - 48px));
+    gap: 18px;
   }
 
   .productImageWrap {
-    height: 260px;
+    height: clamp(320px, 110vw, 460px);
+  }
+
+  .addButton {
+    left: 12px;
+    right: 12px;
+    bottom: 18px;
   }
 
   .instagramHead h2 {
@@ -440,6 +494,11 @@
   }
 
   .productImageWrap {
-    height: 220px;
+    height: 330px;
+  }
+
+  .addButton {
+    min-height: 44px;
+    font-size: 13px;
   }
 }

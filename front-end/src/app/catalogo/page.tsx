@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
 import FloatingCart from "@/features/cart/components/FloatingCart";
+import ProductCarousel from "./ProductCarousel";
 import styles from "./catalogo.module.css";
 import { apiFetch, formatCurrency, formatDate, type ApiCategory, type ApiProduct, type ApiReview } from "@/lib/api";
 
@@ -138,40 +139,38 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
             {params.search ? <span>Busca: {params.search}</span> : null}
           </div>
 
-          <div className={styles.productViewport}>
-            <div className={styles.productTrack}>
-              {products.map((product, index) => (
-                <article key={`${product.name}-${index}`} className={styles.productCard}>
-                  <div className={styles.productImageWrap}>
-                    <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"}>
-                      <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
-                    </Link>
-                    <span className={styles.discountBadge}>-10%</span>
-                    {isProductCard(product) ? (
-                      <AddToCartButton
-                        className={styles.addButton}
-                        product={{
-                          id: product.id,
-                          slug: product.slug,
-                          name: product.name,
-                          image: product.image,
-                          unitPrice: product.unitPrice,
-                        }}
-                      />
-                    ) : null}
-                  </div>
+          <ProductCarousel>
+            {products.map((product, index) => (
+              <article key={`${product.name}-${index}`} className={styles.productCard}>
+                <div className={styles.productImageWrap}>
+                  <Link href={isProductCard(product) ? `/produto/${product.slug}` : "/catalogo"}>
+                    <DynamicImage src={product.image} alt={product.name} width={450} height={600} />
+                  </Link>
+                  <span className={styles.discountBadge}>-10%</span>
+                  {isProductCard(product) ? (
+                    <AddToCartButton
+                      className={styles.addButton}
+                      product={{
+                        id: product.id,
+                        slug: product.slug,
+                        name: product.name,
+                        image: product.image,
+                        unitPrice: product.unitPrice,
+                      }}
+                    />
+                  ) : null}
+                </div>
 
-                  <div className={styles.productInfo}>
-                    <h2>{product.name}</h2>
-                    <p className={styles.priceWrap}>
-                      <span className={styles.price}>{product.price}</span>
-                      {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+                <div className={styles.productInfo}>
+                  <h2>{product.name}</h2>
+                  <p className={styles.priceWrap}>
+                    <span className={styles.price}>{product.price}</span>
+                    {product.oldPrice ? <span className={styles.oldPrice}>{product.oldPrice}</span> : null}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </ProductCarousel>
 
           {!apiProducts.length && (params.search || params.category) ? (
             <p className={styles.emptyState}>Nenhum produto encontrado para esse filtro.</p>
