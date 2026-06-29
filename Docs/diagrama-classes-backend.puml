@@ -4,7 +4,7 @@ title Marie Claire Doceria - Diagrama de classes do back-end atual
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 
-package "Auth e Usuarios" {
+package "Autenticacao e Usuarios" {
   class AuthController {
     +register(request, response)
     +login(request, response)
@@ -43,47 +43,74 @@ package "Auth e Usuarios" {
   }
 }
 
-package "Catalogo Publico" {
+package "Catalogo, Produtos e Avaliacoes" {
   class CategoriesController {
     +list(request, response)
+    +create(request, response)
+    +update(request, response)
+    +remove(request, response)
   }
 
   class CategoriesService {
     +list()
+    +create(input)
+    +update(id, input)
+    +remove(id)
   }
 
   class CategoriesRepository {
     +list()
+    +findById(id)
+    +findBySlug(slug)
+    +create(data)
+    +update(id, data)
+    +remove(id)
   }
 
   class ProductsController {
     +list(request, response)
+    +listAdmin(request, response)
     +findById(request, response)
     +findBySlug(request, response)
+    +create(request, response)
+    +update(request, response)
+    +remove(request, response)
   }
 
   class ProductsService {
     +list(filters)
-    +findById(id)
-    +findBySlug(slug)
+    +findById(id, includeInactive)
+    +findBySlug(slug, includeInactive)
+    +create(input)
+    +update(id, input)
+    +remove(id)
   }
 
   class ProductsRepository {
     +list(filters)
-    +findById(id)
-    +findBySlug(slug)
+    +findById(id, includeInactive)
+    +findBySlug(slug, includeInactive)
+    +create(input)
+    +update(id, input)
+    +deactivate(id)
   }
 
   class ReviewsController {
     +list(request, response)
+    +create(request, response)
+    +remove(request, response)
   }
 
   class ReviewsService {
     +list(filters)
+    +create(input)
+    +remove(id)
   }
 
   class ReviewsRepository {
     +list(filters)
+    +create(input)
+    +remove(id)
   }
 
   class Category {
@@ -107,12 +134,14 @@ package "Catalogo Publico" {
     +featured: Boolean
     +displayOrder: Int
     +stockStatus: StockStatus
+    +categoryId: String?
     +createdAt: DateTime
     +updatedAt: DateTime
   }
 
   class Review {
     +id: String
+    +productId: String
     +customerName: String
     +rating: Int
     +comment: String
@@ -123,24 +152,35 @@ package "Catalogo Publico" {
   }
 }
 
-package "Carrinho e Pedidos" {
+package "Carrinho, Checkout e Pedidos" {
   class SalesController {
+    +list(request, response)
+    +create(request, response)
+    +updateStatus(request, response)
     +checkout(request, response)
     +mine(request, response)
   }
 
   class SalesService {
-    +checkout(userId, input)
+    +list()
     +listByUser(userId)
+    +updateStatus(id, input)
+    +create(input)
+    +checkout(userId, input)
+    +createWithUser(input, userId)
   }
 
   class SalesRepository {
+    +list()
     +create(data)
+    +findById(id)
+    +updateStatus(id, status)
     +listByUser(userId)
   }
 
   class Sale {
     +id: String
+    +userId: String?
     +customerName: String?
     +customerPhone: String?
     +soldAt: DateTime
@@ -155,11 +195,85 @@ package "Carrinho e Pedidos" {
 
   class SaleItem {
     +id: String
+    +saleId: String
+    +productId: String
     +quantity: Int
     +unitPrice: Decimal
     +unitCost: Decimal
     +subtotal: Decimal
     +createdAt: DateTime
+  }
+}
+
+package "Estoque de Ingredientes" {
+  class IngredientsController {
+    +list(request, response)
+    +create(request, response)
+    +update(request, response)
+    +createMovement(request, response)
+    +remove(request, response)
+  }
+
+  class IngredientsService {
+    +list()
+    +create(input)
+    +update(id, input)
+    +createMovement(id, input)
+    +remove(id)
+  }
+
+  class IngredientsRepository {
+    +list()
+    +findById(id)
+    +create(input)
+    +update(id, input)
+    +createMovement(id, input, nextQuantity)
+    +remove(id)
+  }
+
+  class Ingredient {
+    +id: String
+    +name: String
+    +unit: String
+    +availableQuantity: Decimal
+    +minimumQuantity: Decimal
+    +unitCost: Decimal
+    +createdAt: DateTime
+    +updatedAt: DateTime
+  }
+
+  class StockMovement {
+    +id: String
+    +ingredientId: String
+    +type: StockMovementType
+    +quantity: Decimal
+    +note: String?
+    +occurredAt: DateTime
+    +createdAt: DateTime
+  }
+}
+
+package "Dashboard Administrativo" {
+  class DashboardController {
+    +summary(request, response)
+  }
+
+  class DashboardService {
+    +summary()
+  }
+
+  class DashboardRepository {
+    +summary()
+  }
+
+  class DashboardSummary {
+    +totalSales: Int
+    +totalRevenue: Decimal
+    +totalCost: Decimal
+    +totalProfit: Decimal
+    +productsCount: Int
+    +ingredientsCount: Int
+    +customersCount: Int
   }
 }
 
@@ -181,6 +295,11 @@ enum SaleStatus {
   CANCELED
 }
 
+enum StockMovementType {
+  ENTRY
+  EXIT
+}
+
 AuthController --> AuthService
 AuthService --> UsersRepository
 UsersRepository --> User
@@ -200,28 +319,55 @@ ReviewsRepository --> Review
 SalesController --> SalesService
 SalesService --> SalesRepository
 SalesService --> ProductsRepository
+SalesService --> UsersRepository
 SalesRepository --> Sale
 SalesRepository --> SaleItem
+
+IngredientsController --> IngredientsService
+IngredientsService --> IngredientsRepository
+IngredientsRepository --> Ingredient
+IngredientsRepository --> StockMovement
+
+DashboardController --> DashboardService
+DashboardService --> DashboardRepository
+DashboardRepository --> DashboardSummary
+DashboardRepository --> Sale
+DashboardRepository --> Product
+DashboardRepository --> Ingredient
+DashboardRepository --> User
 
 User "1" -- "0..*" Sale
 Category "1" -- "0..*" Product
 Product "1" -- "0..*" Review
 Sale "1" -- "1..*" SaleItem
 Product "1" -- "0..*" SaleItem
+Ingredient "1" -- "0..*" StockMovement
 
 User --> Role
 Product --> StockStatus
 Sale --> SaleStatus
+StockMovement --> StockMovementType
 
-note right of ProductsController
-  Usado pelo catalogo, busca
-  e pagina de produto.
+note right of User
+  O back-end ainda persiste campos antigos
+  de perfil, mas a tela atual edita apenas
+  nome, telefone e observacoes.
 end note
 
-note right of SalesController
-  Registra o checkout autenticado
-  antes do pedido seguir pelo WhatsApp.
+note right of Product
+  costPrice e usado para calcular
+  unitCost dos itens vendidos e lucro.
 end note
 
+note right of Sale
+  Pedidos cancelados permanecem registrados,
+  mas nao entram nos totais do dashboard.
+  Checkout exige cliente com nome e telefone.
+end note
+
+note right of Ingredient
+  Controle de estoque nao possui validade.
+  Movimentos registram entradas e saidas.
+end note
 
 @enduml
