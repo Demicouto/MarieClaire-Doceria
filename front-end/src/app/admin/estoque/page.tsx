@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import {
   createAdminIngredient,
   createAdminStockMovement,
@@ -217,21 +217,9 @@ export default function AdminEstoquePage() {
 
   return (
     <main className={styles.page}>
-      <aside className={styles.sidebar}>
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-        <nav className={styles.sideNav}>
-          <Link href="/admin">Dashboard</Link>
-          <Link href="/admin/pedidos">Pedidos</Link>
-          <Link href="/admin/produtos">Produtos</Link>
-          <Link className={styles.activeNav} href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="estoque" />
 
-      <section className={styles.content}>
+      <section className={styles.content} style={{ gridColumn: "2" }}>
         <header className={styles.topbar}>
           <div><p>Painel admin</p><h1>Controle de estoque</h1></div>
           <div className={styles.userBox}><span>Admin</span><strong>{user?.name || user?.email || "Marie Claire"}</strong></div>

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import { formatCurrency } from "@/lib/api";
 import {
   getAdminSummary,
@@ -183,20 +183,7 @@ export default function AdminPage() {
 
   return (
     <main className={styles.adminPage}>
-      <aside className={styles.sidebar} aria-label="Navegação admin">
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-
-        <nav className={styles.sideNav}>
-          <a href="#dashboard">Dashboard</a>
-          <Link href="/admin/pedidos">Pedidos</Link>
-          <Link href="/admin/produtos">Produtos</Link>
-          <Link href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="dashboard" />
 
       <section className={styles.content}>
         <header className={styles.topbar}>

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { AdminSidebar } from "@/components/AdminSidebar";
 import { apiRequest, formatCurrency, type ApiCategory } from "@/lib/api";
 import {
   createAdminProduct,
@@ -231,20 +231,7 @@ export default function AdminProdutosPage() {
 
   return (
     <main className={styles.page}>
-      <aside className={styles.sidebar} aria-label="Navegacao admin">
-        <Link className={styles.brand} href="/">
-          <Image src="/figma/logo-main.svg" alt="Marie Claire" width={210} height={56} priority />
-        </Link>
-
-        <nav className={styles.sideNav}>
-          <Link href="/admin">Dashboard</Link>
-          <Link href="/admin/pedidos">Pedidos</Link>
-          <Link className={styles.activeNav} href="/admin/produtos">Produtos</Link>
-          <Link href="/admin/estoque">Estoque</Link>
-          <Link href="/perfil">Perfil</Link>
-          <Link href="/catalogo">Loja</Link>
-        </nav>
-      </aside>
+      <AdminSidebar active="produtos" />
 
       <section className={styles.content}>
         <header className={styles.topbar}>
@@ -283,7 +270,7 @@ export default function AdminProdutosPage() {
                     <h2>{editingId ? "Editar produto" : "Novo produto"}</h2>
                     <p>Os dados salvos aparecem no catalogo da loja.</p>
                   </div>
-                  {editingId ? <button type="button" onClick={resetForm}>Cancelar edicao</button> : null}
+                  {editingId ? <button type="button" onClick={resetForm}>Cancelar edição</button> : null}
                 </div>
 
                 <div
@@ -308,7 +295,7 @@ export default function AdminProdutosPage() {
                   </label>
 
                   <label>
-                    <span>Preco</span>
+                    <span>Preço</span>
                     <input
                       required
                       min="0"
@@ -321,7 +308,7 @@ export default function AdminProdutosPage() {
                   </label>
 
                   <label>
-                    <span>Custo unitario</span>
+                    <span>Custo unitário</span>
                     <input
                       required
                       min="0"
@@ -334,7 +321,7 @@ export default function AdminProdutosPage() {
                   </label>
 
                   <label className={styles.fullField}>
-                    <span>Descricao</span>
+                    <span>Descrição</span>
                     <textarea
                       maxLength={1000}
                       value={draft.description}

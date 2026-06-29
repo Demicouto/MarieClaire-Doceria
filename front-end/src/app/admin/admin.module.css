@@ -6,57 +6,8 @@
   color: #3b261f;
 }
 
-.sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  border-right: 1px solid rgba(110, 82, 38, 0.18);
-  background: #251a16;
-  padding: 28px 22px;
-  color: #fffbee;
-}
-
-.brand {
-  display: flex;
-  justify-content: center;
-  border-radius: 8px;
-  background: #f5f1e9;
-  padding: 12px;
-}
-
-.brand img {
-  max-width: 100%;
-  height: auto;
-}
-
-.sideNav {
-  display: grid;
-  gap: 8px;
-}
-
-.sideNav a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: rgba(255, 251, 238, 0.82);
-  padding: 0 14px;
-  font: 700 14px/1 "Inter", sans-serif;
-}
-
-.sideNav a:hover,
-.sideNav a:focus-visible {
-  border-color: rgba(225, 195, 123, 0.32);
-  background: rgba(255, 251, 238, 0.08);
-  color: #e1c37b;
-  outline: none;
-}
-
 .content {
+  grid-column: 2;
   min-width: 0;
   padding: 34px clamp(20px, 4vw, 56px) 56px;
 }
@@ -501,26 +452,6 @@
     display: block;
   }
 
-  .sidebar {
-    position: static;
-    height: auto;
-    gap: 18px;
-    padding: 18px;
-  }
-
-  .brand {
-    width: min(240px, 100%);
-  }
-
-  .sideNav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .sideNav a {
-    justify-content: center;
-    text-align: center;
-  }
-
   .topbar {
     align-items: stretch;
     flex-direction: column;
@@ -529,15 +460,15 @@
   .userBox {
     min-width: 0;
   }
+
+  .content {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 640px) {
   .content {
     padding: 26px 16px 42px;
-  }
-
-  .sideNav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .metricsGrid,
