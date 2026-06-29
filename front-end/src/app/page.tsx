@@ -4,6 +4,7 @@ import DynamicImage from "@/components/DynamicImage";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import AddToCartButton from "@/features/cart/components/AddToCartButton";
+import FloatingCart from "@/features/cart/components/FloatingCart";
 import styles from "./home.module.css";
 import { apiFetch, formatCurrency, formatDate, type ApiProduct, type ApiReview } from "@/lib/api";
 
@@ -247,6 +248,7 @@ export default async function Home() {
           <p className={styles.storyText}>Publique um Stories nos marcando!</p>
         </section>
       </main>
+      <FloatingCart />
       <Footer />
     </>
   );
