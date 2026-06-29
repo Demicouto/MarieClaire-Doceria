@@ -159,6 +159,10 @@ a {
   filter: grayscale(1) brightness(2.5);
 }
 
+.footerInstitutional {
+  padding-left: clamp(32px, 4vw, 72px);
+}
+
 .footer h3 {
   margin: 0 0 12px;
   font-family: "Inter", sans-serif;
@@ -258,6 +262,10 @@ a {
 
   .footerGrid {
     grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .footerInstitutional {
+    padding-left: 0;
   }
 }
 

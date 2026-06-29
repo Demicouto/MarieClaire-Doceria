@@ -61,7 +61,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="footerInstitutional">
             <h3>institucional</h3>
             <ul>
               {institutionalLinks.map((item) => (
