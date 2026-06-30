@@ -1,6 +1,6 @@
 # Marie Claire Doceria
 
-> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa para finalização de pedidos pelo whatsapp.
+> Sistema web full-stack para gerenciar um negócio de doceria, integrando controle administrativo interno com uma vitrine digital externa para finalização de pedidos pelo WhatsApp.
 
 ![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
 ![Next.js](https://img.shields.io/badge/Next.js-16+-black?logo=next.js)
@@ -9,7 +9,7 @@
 
 ---
 
-## Indice
+## Índice
 
 - [Sobre](#sobre)
 - [Funcionalidades](#funcionalidades)
@@ -19,67 +19,67 @@
 - [Design](#design)
 - [Tecnologias](#tecnologias)
 - [Estrutura do Projeto](#estrutura-do-projeto)
-- [Como Comecar](#como-comecar)
+- [Como Começar](#como-começar)
 - [Rotas da API](#rotas-da-api)
-- [Documentacao](#documentacao)
+- [Documentação](#documentação)
 - [Contribuindo](#contribuindo)
 
 ---
 
 ## Sobre
 
-**Marie Claire Doceria** e uma aplicacao full-stack para apresentar produtos de uma doceria, facilitar encomendas e operar uma area administrativa. O cliente pode navegar pelo catalogo, pesquisar produtos, adicionar itens ao carrinho, registrar checkout autenticado e iniciar o pedido pelo WhatsApp.
+**Marie Claire Doceria** é uma aplicação full-stack para apresentar produtos de uma doceria, facilitar encomendas e operar uma área administrativa. O cliente pode navegar pelo catálogo, pesquisar produtos, adicionar itens ao carrinho, registrar checkout autenticado e iniciar o pedido pelo WhatsApp.
 
-O projeto tambem possui painel administrativo com dashboard, controle de pedidos, gerenciamento de produtos e controle de estoque de ingredientes.
+O projeto também possui painel administrativo com dashboard, controle de pedidos, gerenciamento de produtos e controle de estoque de ingredientes.
 
 ---
 
 ## Funcionalidades
 
-### Autenticacao
+### Autenticação
 
 - Cadastro de cliente.
 - Login com JWT.
-- Recuperacao do usuario autenticado.
-- Atualizacao de perfil.
-- Sessao armazenada no navegador.
+- Recuperação do usuário autenticado.
+- Atualização de perfil.
+- Sessão armazenada no navegador.
 
-### Catalogo Publico
+### Catálogo Público
 
 - Listagem de produtos.
 - Busca por termo via query string.
 - Filtro por categoria.
-- Pagina de detalhe do produto.
-- Exibicao de produtos com preco, imagem, descricao e status.
+- Página de detalhe do produto.
+- Exibição de produtos com preço, imagem, descrição e status.
 
 ### Carrinho e Pedido pelo WhatsApp
 
-- Adicao de produtos ao carrinho.
+- Adição de produtos ao carrinho.
 - Carrinho armazenado localmente no navegador.
-- Edicao de quantidade.
-- Remocao de itens.
-- Calculo de total estimado.
+- Edição de quantidade.
+- Remoção de itens.
+- Cálculo de total estimado.
 - Registro de checkout autenticado no back-end.
 - Abertura do WhatsApp com mensagem de pedido preenchida.
 
-### Paginas Publicas
+### Páginas Públicas
 
 - Home.
-- Catalogo.
+- Catálogo.
 - Detalhe de produto.
 - Carrinho.
 - Login.
 - Cadastro.
 - Perfil.
 - Contato.
-- Nossa Historia.
+- Nossa História.
 
-### Area Administrativa
+### Área Administrativa
 
-- Dashboard com metricas de pedidos, receita, lucro, produtos, clientes e estoque baixo.
-- Controle de pedidos com filtro por status, confirmacao, cancelamento e contato via WhatsApp.
-- Gerenciamento de produtos com cadastro, edicao, remocao, categoria, disponibilidade, imagem e custo unitario.
-- Controle de estoque de ingredientes com quantidade disponivel, minimo, custo unitario, entradas, saidas e alerta de baixo estoque.
+- Dashboard com métricas de pedidos, receita, lucro, produtos, clientes e estoque baixo.
+- Controle de pedidos com filtro por status, confirmação, cancelamento e contato via WhatsApp.
+- Gerenciamento de produtos com cadastro, edição, remoção, categoria, disponibilidade, imagem e custo unitário.
+- Controle de estoque de ingredientes com quantidade disponível, mínimo, custo unitário, entradas, saídas e alerta de baixo estoque.
 
 ---
 
@@ -89,7 +89,7 @@ O projeto tambem possui painel administrativo com dashboard, controle de pedidos
 | ------ | -------------- |
 | Funcional | Cadastro e login |
 | Funcional | Perfil do cliente |
-| Funcional | Catalogo com busca |
+| Funcional | Catálogo com busca |
 | Funcional | Detalhe de produto |
 | Funcional | Carrinho local |
 | Funcional | Pedido pelo WhatsApp |
@@ -105,17 +105,17 @@ O projeto tambem possui painel administrativo com dashboard, controle de pedidos
 
 ### Cliente
 
-- Acessa as paginas publicas.
+- Acessa as páginas públicas.
 - Cria conta e faz login.
-- Navega pelo catalogo.
+- Navega pelo catálogo.
 - Pesquisa produtos.
 - Adiciona produtos ao carrinho.
 - Finaliza a encomenda pelo WhatsApp.
 
 ### Administradora
 
-- Acessa a area administrativa.
-- Consulta dashboard, metricas e alertas de estoque.
+- Acessa a área administrativa.
+- Consulta dashboard, métricas e alertas de estoque.
 - Gerencia produtos, pedidos e ingredientes.
 - Confirma, cancela e acompanha status de pedidos.
 
@@ -141,14 +141,14 @@ PostgreSQL
 ### Fluxo principal de pedido
 
 ```text
-Catalogo -> Adicionar ao carrinho -> Carrinho -> Checkout autenticado -> WhatsApp
+Catálogo -> Adicionar ao carrinho -> Carrinho -> Checkout autenticado -> WhatsApp
 ```
 
 ## Design
 
 O layout e a identidade visual foram planejados no Figma.
 
-Prototipo:
+Protótipo:
 
 https://www.figma.com/design/0tXtxwWath1zM6sR7BZ160/Marie-Claire---Doceria---Design?node-id=0-1&t=Qq8fRH3FlZGYRYQw-1
 
@@ -220,7 +220,7 @@ MarieClaire-Doceria/
   README.MD
 ```
 
-## Como Comecar
+## Como Começar
 
 ### Requisitos
 
@@ -229,7 +229,7 @@ MarieClaire-Doceria/
 - Docker e Docker Compose.
 - Git.
 
-### 1. Clonar o repositorio
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/demicouto/MarieClaire-Doceria.git
@@ -246,7 +246,7 @@ O banco sobe com:
 
 - Host: `localhost`
 - Porta: `5432`
-- Usuario: `postgres`
+- Usuário: `postgres`
 - Senha: `postgres`
 - Banco: `marieclaire`
 
@@ -262,7 +262,7 @@ FRONTEND_URL="http://localhost:3000"
 PORT=3333
 ```
 
-Instale dependencias, rode migrations e seed:
+Instale dependências, rode migrations e seed:
 
 ```bash
 cd back-end
@@ -292,7 +292,7 @@ NEXT_PUBLIC_API_URL="http://localhost:3333/api/v1"
 NEXT_PUBLIC_WHATSAPP_NUMBER="5581997551188"
 ```
 
-Instale dependencias e rode o projeto:
+Instale dependências e rode o projeto:
 
 ```bash
 cd front-end
@@ -306,7 +306,7 @@ Front-end:
 http://localhost:3000
 ```
 
-### Usuario admin do seed
+### Usuário admin do seed
 
 ```text
 Email: admin@marieclaire.local
@@ -315,7 +315,7 @@ Senha: Admin@12345
 
 ---
 
-## Scripts Uteis
+## Scripts Úteis
 
 ### Back-end
 
@@ -341,54 +341,54 @@ npm run lint
 
 ## Rotas da API
 
-A API e montada sob o prefixo configurado pela aplicacao. No uso local do front-end, o padrao esperado e:
+A API é montada sob o prefixo configurado pela aplicação. No uso local do front-end, o padrão esperado é:
 
 ```text
 http://localhost:3333/api/v1
 ```
 
-### Autenticacao
+### Autenticação
 
-| Metodo | Rota | Descricao |
+| Método | Rota | Descrição |
 | ------ | ---- | --------- |
-| POST | `/auth/register` | Cadastra usuario |
+| POST | `/auth/register` | Cadastra usuário |
 | POST | `/auth/login` | Realiza login |
 | GET | `/auth/me` | Retorna perfil autenticado |
 | PATCH | `/auth/me` | Atualiza perfil autenticado |
 
-### Catalogo
+### Catálogo
 
-| Metodo | Rota | Descricao |
+| Método | Rota | Descrição |
 | ------ | ---- | --------- |
 | GET | `/categories` | Lista categorias |
 | GET | `/products` | Lista produtos com filtros |
 | GET | `/products/:id` | Busca produto por id |
 | GET | `/products/slug/:slug` | Busca produto por slug |
-| GET | `/reviews` | Lista avaliacoes publicadas |
+| GET | `/reviews` | Lista avaliações publicadas |
 
 ### Pedidos
 
-| Metodo | Rota | Descricao |
+| Método | Rota | Descrição |
 | ------ | ---- | --------- |
-| GET | `/sales/my` | Lista pedidos do usuario autenticado |
+| GET | `/sales/my` | Lista pedidos do usuário autenticado |
 
-## Documentacao
+## Documentação
 
 - Diagrama de casos de uso: `Docs/casosdeuso.puml`
 - Diagrama de classes do back-end atual: `Docs/diagrama-classes-backend.puml`
 
-O diagrama de classes considera os modulos em uso no escopo atual: autenticacao, usuarios, catalogo, avaliacoes, checkout/pedidos, dashboard administrativo, gerenciamento de produtos e controle de estoque.
+O diagrama de classes considera os módulos em uso no escopo atual: autenticação, usuários, catálogo, avaliações, checkout/pedidos, dashboard administrativo, gerenciamento de produtos e controle de estoque.
 
 ---
 
 ## Contribuindo
 
-1. Faca um fork do projeto.
-2. Crie uma branch para sua alteracao.
-3. Commit suas mudancas.
-4. Envie a branch para o repositorio remoto.
+1. Faça um fork do projeto.
+2. Crie uma branch para sua alteração.
+3. Commit suas mudanças.
+4. Envie a branch para o repositório remoto.
 5. Abra um pull request.
 
 ## Suporte
 
-Para duvidas, abra uma issue no repositorio ou entre em contato com a equipe do projeto.
+Para dúvidas, abra uma issue no repositório ou entre em contato com a equipe do projeto.
