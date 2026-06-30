@@ -22,13 +22,13 @@ const fallbackReviews = [
     image: "/figma/catalogo/review-2.png",
   },
   {
-    quote: "Pedido chegou rapido e muito bem embalado. Qualidade acima do esperado",
+    quote: "Pedido chegou rápido e muito bem embalado. Qualidade acima do esperado",
     name: "Cookie Recheado com Nutella",
     date: "25/04/2026",
     image: "/figma/catalogo/review-3-75bce8.png",
   },
   {
-    quote: "Uma experiência deliciosa do inicio ao fim.",
+    quote: "Uma experiência deliciosa do início ao fim.",
     name: "Brownie Tradicional",
     date: "24/04/2026",
     image: "/figma/catalogo/review-4.png",
@@ -38,7 +38,7 @@ const fallbackReviews = [
 const benefits = [
   {
     icon: "/figma/home/benefit-frete.svg",
-    alt: "Icone frete grátis",
+    alt: "Ícone frete grátis",
     title: "FRETE GRÁTIS",
     subtitle: "",
   },
@@ -50,7 +50,7 @@ const benefits = [
   },
   {
     icon: "/figma/home/benefit-agendado.svg",
-    alt: "Icone agendamento",
+    alt: "Ícone agendamento",
     title: "Receba no mesmo dia",
     subtitle: "ou Agende sua Encomenda",
   },
@@ -190,8 +190,8 @@ export default async function Home() {
         </section>
 
         <section className={styles.reviewsSection}>
-          <h2>Deixe os clientes falarem por nos</h2>
-          <p className={styles.subtitle}>avaliacoes</p>
+          <h2>Deixe os clientes falarem por nós</h2>
+          <p className={styles.subtitle}>avaliações</p>
 
           <div className={styles.reviewsGrid}>
             {reviews.map((review) => (
@@ -223,7 +223,7 @@ export default async function Home() {
               presente carrega a dedicação de uma profissional apaixonada pelo que
               faz. Seja para celebrar momentos especiais ou tornar o dia mais doce,
               Marie Claire e sinonimo de qualidade e sofisticacao. Descubra mais
-              sobre nossa historia e o que nos inspira a criar delicias incomparaveis.
+              sobre nossa história e o que nos inspira a criar delícias incomparáveis.
             </p>
             <Link href="/nossahistoria">Saiba mais</Link>
           </div>

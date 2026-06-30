@@ -98,7 +98,7 @@ export default function AdminProdutosPage() {
         }));
       } catch (error) {
         if (!active) return;
-        setMessage(error instanceof Error ? error.message : "Nao foi possivel carregar os produtos.");
+        setMessage(error instanceof Error ? error.message : "Não foi possível carregar os produtos.");
       } finally {
         if (active) setLoading(false);
       }
@@ -173,12 +173,12 @@ export default function AdminProdutosPage() {
     }
 
     if (!Number.isFinite(Number(draft.price)) || Number(draft.price) < 0) {
-      setMessage("Informe um preco valido.");
+      setMessage("Informe um preço válido.");
       return;
     }
 
     if (!Number.isFinite(Number(draft.costPrice)) || Number(draft.costPrice) < 0) {
-      setMessage("Informe um custo unitario valido.");
+      setMessage("Informe um custo unitário válido.");
       return;
     }
 
@@ -195,17 +195,17 @@ export default function AdminProdutosPage() {
           ? current.map((product) => (product.id === saved.id ? saved : product))
           : [saved, ...current]
       );
-      setSuccess(editingId ? "Produto atualizado com sucesso." : "Produto cadastrado no catalogo.");
+      setSuccess(editingId ? "Produto atualizado com sucesso." : "Produto cadastrado no catálogo.");
       resetForm();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel salvar o produto.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível salvar o produto.");
     } finally {
       setSaving(false);
     }
   }
 
   async function removeProduct(product: AdminProduct) {
-    const confirmed = window.confirm(`Remover "${product.name}" do catalogo?`);
+    const confirmed = window.confirm(`Remover "${product.name}" do catálogo?`);
     if (!confirmed) return;
 
     setMessage("");
@@ -221,9 +221,9 @@ export default function AdminProdutosPage() {
         )
       );
       if (editingId === product.id) resetForm();
-      setSuccess("Produto removido do catalogo.");
+      setSuccess("Produto removido do catálogo.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel remover o produto.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível remover o produto.");
     }
   }
 
@@ -268,7 +268,7 @@ export default function AdminProdutosPage() {
                 <div className={styles.panelHeader}>
                   <div>
                     <h2>{editingId ? "Editar produto" : "Novo produto"}</h2>
-                    <p>Os dados salvos aparecem no catalogo da loja.</p>
+                    <p>Os dados salvos aparecem no catálogo da loja.</p>
                   </div>
                   {editingId ? <button type="button" onClick={resetForm}>Cancelar edição</button> : null}
                 </div>
@@ -276,7 +276,7 @@ export default function AdminProdutosPage() {
                 <div
                   className={styles.imagePreview}
                   style={draft.imageUrl ? { backgroundImage: `url("${draft.imageUrl.replace(/"/g, "%22")}")` } : undefined}
-                  aria-label={draft.imageUrl ? "Previa da imagem do produto" : "Produto sem imagem"}
+                  aria-label={draft.imageUrl ? "Prévia da imagem do produto" : "Produto sem imagem"}
                 >
                   {!draft.imageUrl ? <span>Sem imagem</span> : null}
                 </div>
@@ -359,12 +359,12 @@ export default function AdminProdutosPage() {
                       checked={draft.available}
                       onChange={(event) => updateDraft("available", event.target.checked)}
                     />
-                    <span>Produto disponivel no catalogo</span>
+                    <span>Produto disponível no catálogo</span>
                   </label>
                 </div>
 
                 <button className={styles.saveButton} type="submit" disabled={saving}>
-                  {saving ? "Salvando..." : editingId ? "Salvar alteracoes" : "Cadastrar produto"}
+                  {saving ? "Salvando..." : editingId ? "Salvar alterações" : "Cadastrar produto"}
                 </button>
               </form>
 
@@ -372,7 +372,7 @@ export default function AdminProdutosPage() {
                 <div className={styles.panelHeader}>
                   <div>
                     <h2>Produtos cadastrados</h2>
-                    <p>Edite, desative ou reative itens do catalogo.</p>
+                    <p>Edite, desative ou reative itens do catálogo.</p>
                   </div>
                 </div>
 
@@ -386,14 +386,14 @@ export default function AdminProdutosPage() {
                       <div className={styles.productInfo}>
                         <div>
                           <span className={productIsAvailable(product) ? styles.available : styles.unavailable}>
-                            {productIsAvailable(product) ? "Disponivel" : "Indisponivel"}
+                            {productIsAvailable(product) ? "Disponível" : "Indisponível"}
                           </span>
                           <span>{product.category?.name || "Sem categoria"}</span>
                         </div>
                         <h3>{product.name}</h3>
-                        <p>{product.description || "Sem descricao."}</p>
+                        <p>{product.description || "Sem descrição."}</p>
                         <strong>{formatCurrency(product.price)}</strong>
-                        <small>Custo unitario: {formatCurrency(product.costPrice ?? 0)}</small>
+                        <small>Custo unitário: {formatCurrency(product.costPrice ?? 0)}</small>
                       </div>
                       <div className={styles.productActions}>
                         <button type="button" onClick={() => startEditing(product)}>Editar</button>

@@ -14,7 +14,7 @@ const trustCards = [
   },
   {
     title: "Qualidade sempre",
-    text: "Buscamos excelência em tudo que fazemos. desde o atendimento até o produto final",
+    text: "Buscamos excelência em tudo que fazemos, desde o atendimento até o produto final.",
   },
 ];
 

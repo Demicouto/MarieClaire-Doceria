@@ -44,7 +44,7 @@ const fallbackReviews = [
     image: "/figma/catalogo/review-1.png",
   },
   {
-    quote: "Tudo da Marie Claire e perfeito. Vai comer doce/acucar? na boa, coma algo que presta.",
+    quote: "Tudo da Marie Claire é perfeito. Vai comer doce/açúcar? Na boa, coma algo que presta.",
     product: "Brownie Recheado",
     date: "28/04/2026",
     image: "/figma/catalogo/review-2.png",
@@ -121,7 +121,7 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
       <Header />
       <main className={styles.catalogoPage}>
         <section className={styles.catalogSection}>
-          <h1 className={styles.catalogTitle}>Catalogo</h1>
+          <h1 className={styles.catalogTitle}>Catálogo</h1>
 
           <div className={styles.filters}>
             <Link className={!params.category ? styles.activeFilter : ""} href="/catalogo">
@@ -179,9 +179,9 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
 
         <section className={styles.reviewsSection}>
           <header className={styles.reviewsHeader}>
-            <h2>Deixe os clientes falarem por nos</h2>
+            <h2>Deixe os clientes falarem por nós</h2>
             <p>
-              de {reviews.length} avaliacoes <span aria-hidden="true">*</span>
+              de {reviews.length} avaliações <span aria-hidden="true">*</span>
             </p>
           </header>
 

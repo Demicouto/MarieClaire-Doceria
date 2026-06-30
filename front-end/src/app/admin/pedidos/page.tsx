@@ -94,7 +94,7 @@ export default function AdminPedidosPage() {
         setSelectedId(data[0]?.id ?? "");
       } catch (error) {
         if (!active) return;
-        setMessage(error instanceof Error ? error.message : "Nao foi possivel carregar os pedidos.");
+        setMessage(error instanceof Error ? error.message : "Não foi possível carregar os pedidos.");
       } finally {
         if (active) {
           setLoading(false);
@@ -144,7 +144,7 @@ export default function AdminPedidosPage() {
       setOrders((current) => current.map((item) => (item.id === updatedOrder.id ? updatedOrder : item)));
       setSelectedId(updatedOrder.id);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel atualizar o status do pedido.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível atualizar o status do pedido.");
     } finally {
       setUpdatingId("");
     }
@@ -256,7 +256,7 @@ export default function AdminPedidosPage() {
                             </td>
                             <td>
                               <strong>{customerLabel(order)}</strong>
-                              <span>{order.customerPhone || "Telefone nao informado"}</span>
+                              <span>{order.customerPhone || "Telefone não informado"}</span>
                             </td>
                             <td>
                               <span className={`${styles.status} ${styles[`status${order.status}`]}`}>
@@ -306,7 +306,7 @@ export default function AdminPedidosPage() {
                     <div className={styles.detailBlock}>
                       <span>Cliente</span>
                       <strong>{customerLabel(selectedOrder)}</strong>
-                      <p>{selectedOrder.customerPhone || "Telefone nao informado"}</p>
+                      <p>{selectedOrder.customerPhone || "Telefone não informado"}</p>
                       {customerWhatsappLink ? (
                         <a
                           className={styles.whatsappLink}
@@ -314,7 +314,7 @@ export default function AdminPedidosPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Enviar confirmacao no WhatsApp
+                          Enviar confirmação no WhatsApp
                         </a>
                       ) : (
                         <span className={styles.whatsappUnavailable}>WhatsApp indisponivel</span>

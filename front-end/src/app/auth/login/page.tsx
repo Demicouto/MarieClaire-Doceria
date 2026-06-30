@@ -33,7 +33,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message ?? "Nao foi possivel entrar.");
+        throw new Error(data.message ?? "Não foi possível entrar.");
       }
 
       localStorage.setItem("marieclaire.token", data.token);
@@ -43,7 +43,7 @@ export default function LoginPage() {
       router.push("/");
     } catch (error) {
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel entrar.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível entrar.");
     } finally {
       setLoading(false);
     }
@@ -81,8 +81,8 @@ export default function LoginPage() {
 
             <form className={styles.fields} onSubmit={handleSubmit}>
               <div className={styles.field}>
-                <label htmlFor="login-email">Email</label>
-                <input id="login-email" name="email" type="email" placeholder="Insira seu Email" required />
+                <label htmlFor="login-email">E-mail</label>
+                <input id="login-email" name="email" type="email" placeholder="Insira seu e-mail" required />
               </div>
 
               <div className={styles.field}>
@@ -97,7 +97,7 @@ export default function LoginPage() {
               </div>
 
               <button type="submit" className={styles.submit} disabled={loading}>
-                {loading ? "Entrando..." : "Logar"}
+                {loading ? "Entrando..." : "Entrar"}
               </button>
             </form>
             {message ? (

@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const navItems = [
-  { label: "Catalogo", href: "/catalogo" },
+  { label: "Catálogo", href: "/catalogo" },
   { label: "Encomendas", href: "/contato" },
-  { label: "Nossa Historia", href: "/nossahistoria" },
+  { label: "Nossa História", href: "/nossahistoria" },
 ];
 
 export default function Header() {

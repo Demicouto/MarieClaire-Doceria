@@ -224,13 +224,13 @@ export default function AdminPage() {
               <article className={styles.metricCard}>
                 <span>Vendas do dia</span>
                 <strong>{formatCurrency(dashboard.todayRevenue)}</strong>
-                <p>receita de pedidos nao cancelados</p>
+                <p>receita de pedidos não cancelados</p>
               </article>
 
               <article className={styles.metricCard}>
                 <span>Pedidos pendentes</span>
                 <strong>{dashboard.pendingOrders}</strong>
-                <p>aguardando confirmacao</p>
+                <p>aguardando confirmação</p>
               </article>
 
               <article className={styles.metricCard}>
@@ -263,7 +263,7 @@ export default function AdminPage() {
               <section id="ultimas-vendas" className={styles.panel}>
                 <div className={styles.panelHeader}>
                   <div>
-                    <h2>Ultimas vendas</h2>
+                    <h2>Últimas vendas</h2>
                     <p>Pedidos recentes registrados no sistema.</p>
                   </div>
                   <span>{sales.length} total</span>

@@ -59,7 +59,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(data?.message ?? "Nao foi possivel concluir a operacao.");
+    throw new Error(data?.message ?? "Não foi possível concluir a operação.");
   }
 
   return data as T;

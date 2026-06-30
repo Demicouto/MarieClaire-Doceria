@@ -51,7 +51,7 @@ export default function PerfilPage() {
         setUser(profile);
         setDraft(getProfileDraft(profile));
       } catch {
-        setMessage("Nao foi possivel sincronizar o perfil agora.");
+        setMessage("Não foi possível sincronizar o perfil agora.");
       } finally {
         setProfileReady(true);
       }
@@ -67,7 +67,7 @@ export default function PerfilPage() {
       try {
         setOrders(await listMyOrders());
       } catch {
-        setOrdersMessage("Nao foi possivel carregar o historico agora.");
+        setOrdersMessage("Não foi possível carregar o histórico agora.");
       }
     }
 
@@ -132,7 +132,7 @@ export default function PerfilPage() {
                 <div className={styles.accountIntro}>
                   <div>
                     <span>{user.role === "ADMIN" ? "Administradora" : "Cliente"}</span>
-                    <h2>Ola, {draft.name || "cliente Marie Claire"}</h2>
+                    <h2>Olá, {draft.name || "cliente Marie Claire"}</h2>
                     <p>{user.email}</p>
                   </div>
 
@@ -147,7 +147,7 @@ export default function PerfilPage() {
                 <div className={styles.profileHighlights}>
                   <div>
                     <span>Telefone</span>
-                    <strong>{draft.phone || "Nao informado"}</strong>
+                    <strong>{draft.phone || "Não informado"}</strong>
                   </div>
                 </div>
               </aside>
@@ -156,10 +156,10 @@ export default function PerfilPage() {
                 <div className={styles.cardHead}>
                   <div>
                     <h2>Dados pessoais</h2>
-                    <p>Essas informacoes ajudam na identificacao dos pedidos.</p>
+                    <p>Essas informações ajudam na identificação dos pedidos.</p>
                   </div>
                   <button type="submit" disabled={loading}>
-                    {loading ? "Salvando..." : "Salvar alteracoes"}
+                    {loading ? "Salvando..." : "Salvar alterações"}
                   </button>
                 </div>
 
@@ -176,7 +176,7 @@ export default function PerfilPage() {
                   </label>
 
                   <label>
-                    <span>Email</span>
+                    <span>E-mail</span>
                     <input value={draft.email} type="email" disabled />
                   </label>
 
@@ -190,7 +190,7 @@ export default function PerfilPage() {
                   </label>
 
                   <label className={styles.full}>
-                    <span>Observacoes para encomendas</span>
+                    <span>Observações para encomendas</span>
                     <textarea
                       value={draft.notes}
                       onChange={(event) => updateDraft("notes", event.target.value)}
@@ -203,7 +203,7 @@ export default function PerfilPage() {
               <section className={styles.ordersCard}>
                 <div className={styles.cardHead}>
                   <div>
-                    <h2>Historico de pedidos</h2>
+                    <h2>Histórico de pedidos</h2>
                     <p>Acompanhe suas encomendas recentes e os detalhes de cada compra.</p>
                   </div>
                   <Link href="/catalogo">Fazer pedido</Link>

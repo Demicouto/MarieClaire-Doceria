@@ -44,7 +44,7 @@ export default function Footer() {
                   width={20}
                   height={20}
                 />
-                Vendas na ETE/UPE surubim, de segunda a terca.
+                Vendas na ETE/UPE Surubim, de segunda a terça.
               </li>
               <li>
                 <Image
@@ -93,7 +93,7 @@ export default function Footer() {
         <div className="footerBottom">
           <p>&copy; 2026 Marie Claire.</p>
           <div>
-            <a href="#">Politica de Privacidade</a>
+            <a href="#">Política de Privacidade</a>
             <a href="#">Suporte</a>
           </div>
         </div>

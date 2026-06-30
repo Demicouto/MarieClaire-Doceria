@@ -20,7 +20,7 @@ export default function ContatoPage() {
           </div>
           <h1 className={styles.title}>Vamos adoçar seu dia?</h1>
           <p className={styles.subtitle}>
-            Fale conosco, para dúvidas encomendas parcerias ou qualquer mensagem especial
+            Fale conosco para dúvidas, encomendas, parcerias ou qualquer mensagem especial
           </p>
         </section>
 
@@ -59,16 +59,16 @@ export default function ContatoPage() {
             <p className={styles.cardSubInfoInter}>Acompanhe nossas novidades</p>
           </div>
 
-          {/* Email */}
+          {/* E-mail */}
           <div className={styles.contactCard}>
             <Image
               src="/figma/contato/image-24.png"
-              alt="Email"
+              alt="E-mail"
               width={136}
               height={136}
               className={styles.cardIcon}
             />
-            <h3 className={styles.cardTitle}>Email</h3>
+            <h3 className={styles.cardTitle}>E-mail</h3>
             <p className={styles.cardInfo}>contato.marieclairepe@gmail.com</p>
             <p className={styles.cardSubInfoInter}>Respondemos em até 4h</p>
           </div>

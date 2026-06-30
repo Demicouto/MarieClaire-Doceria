@@ -114,7 +114,7 @@ export function buildWhatsappLink(items: CartItem[]) {
     (item) => `- ${item.quantity}x ${item.name} (${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(item.unitPrice)})`
   );
   const total = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cartTotal(items));
-  const message = encodeURIComponent(`Ola, quero fazer uma encomenda:\n${lines.join("\n")}\n\nTotal: ${total}`);
+  const message = encodeURIComponent(`Olá, quero fazer uma encomenda:\n${lines.join("\n")}\n\nTotal: ${total}`);
 
   return `https://wa.me/${phone}?text=${message}`;
 }

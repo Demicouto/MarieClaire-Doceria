@@ -48,7 +48,7 @@ export function createWhatsappCheckout(input: {
 
 export function orderStatusLabel(status: OrderHistoryItem["status"]) {
   const labels = {
-    PENDING: "Aguardando confirmacao",
+    PENDING: "Aguardando confirmação",
     CONFIRMED: "Confirmado",
     DELIVERED: "Entregue",
     CANCELED: "Cancelado",

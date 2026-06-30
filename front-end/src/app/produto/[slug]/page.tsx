@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <Header />
       <main className={styles.page}>
         <Link className={styles.backLink} href="/catalogo">
-          Voltar ao catalogo
+          Voltar ao catálogo
         </Link>
 
         <section className={styles.product}>
@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {hasPromotion ? <span>{formatCurrency(product.price)}</span> : null}
             </p>
             <p className={styles.stock}>
-              {product.stockStatus === "UNAVAILABLE" ? "Indisponivel" : "Disponivel para encomenda"}
+              {product.stockStatus === "UNAVAILABLE" ? "Indisponível" : "Disponível para encomenda"}
             </p>
             <AddToCartButton
               className={styles.addButton}
@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </section>
 
         <section className={styles.reviews}>
-          <h2>Avaliacoes</h2>
+          <h2>Avaliações</h2>
           {product.reviews?.length ? (
             <div className={styles.reviewGrid}>
               {product.reviews.map((review) => (
@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               ))}
             </div>
           ) : (
-            <p>Ainda nao ha avaliacoes para este produto.</p>
+            <p>Ainda não há avaliações para este produto.</p>
           )}
         </section>
       </main>

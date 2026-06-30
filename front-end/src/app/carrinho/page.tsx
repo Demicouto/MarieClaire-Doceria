@@ -46,7 +46,7 @@ export default function CarrinhoPage() {
     setProfileRequired(false);
 
     if (!user) {
-      setCheckoutMessage("Entre na sua conta para salvar o pedido no historico antes de chamar no WhatsApp.");
+      setCheckoutMessage("Entre na sua conta para salvar o pedido no histórico antes de chamar no WhatsApp.");
       return;
     }
 
@@ -72,7 +72,7 @@ export default function CarrinhoPage() {
       window.open(buildWhatsappLink(items), "_blank", "noopener,noreferrer");
       clearCart();
     } catch (error) {
-      setCheckoutMessage(error instanceof Error ? error.message : "Nao foi possivel registrar o pedido.");
+      setCheckoutMessage(error instanceof Error ? error.message : "Não foi possível registrar o pedido.");
     } finally {
       setCheckingOut(false);
     }
@@ -139,8 +139,8 @@ export default function CarrinhoPage() {
           </section>
         ) : (
           <div className={styles.empty}>
-            <p>Seu carrinho esta vazio.</p>
-            <Link href="/catalogo">Ver catalogo</Link>
+            <p>Seu carrinho está vazio.</p>
+            <Link href="/catalogo">Ver catálogo</Link>
           </div>
         )}
 
@@ -148,7 +148,7 @@ export default function CarrinhoPage() {
           <div className={styles.modalOverlay} role="presentation">
             <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="clear-cart-title">
               <h2 id="clear-cart-title">Remover todos os itens?</h2>
-              <p>Essa ação limpa o carrinho atual. Voce pode adicionar os produtos novamente pelo catálogo.</p>
+              <p>Essa ação limpa o carrinho atual. Você pode adicionar os produtos novamente pelo catálogo.</p>
               <div>
                 <button type="button" onClick={confirmClearCart}>
                   Sim, limpar carrinho

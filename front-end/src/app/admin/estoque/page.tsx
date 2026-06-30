@@ -99,7 +99,7 @@ export default function AdminEstoquePage() {
         setIngredients(data);
         setSelectedId(data[0]?.id ?? "");
       } catch (error) {
-        if (active) setMessage(error instanceof Error ? error.message : "Nao foi possivel carregar o estoque.");
+        if (active) setMessage(error instanceof Error ? error.message : "Não foi possível carregar o estoque.");
       } finally {
         if (active) setLoading(false);
       }
@@ -169,7 +169,7 @@ export default function AdminEstoquePage() {
       setSuccess(editingId ? "Item atualizado." : "Item cadastrado no estoque.");
       resetIngredientForm();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel salvar o item.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível salvar o item.");
     } finally {
       setSaving(false);
     }
@@ -193,7 +193,7 @@ export default function AdminEstoquePage() {
       setMovementDraft(emptyMovement);
       setSuccess(movementDraft.type === "ENTRY" ? "Entrada registrada." : "Saida registrada.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel registrar a movimentacao.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível registrar a movimentação.");
     } finally {
       setSaving(false);
     }
@@ -209,7 +209,7 @@ export default function AdminEstoquePage() {
       if (editingId === item.id) resetIngredientForm();
       setSuccess("Item removido.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Nao foi possivel remover o item.");
+      setMessage(error instanceof Error ? error.message : "Não foi possível remover o item.");
     }
   }
 
@@ -238,15 +238,15 @@ export default function AdminEstoquePage() {
 
             <section className={styles.workspace}>
               <form className={styles.formPanel} onSubmit={saveIngredient}>
-                <header><div><h2>{editingId ? "Editar item" : "Novo item"}</h2><p>Ingredientes e materiais de producao.</p></div>{editingId ? <button type="button" onClick={resetIngredientForm}>Cancelar</button> : null}</header>
+                <header><div><h2>{editingId ? "Editar item" : "Novo item"}</h2><p>Ingredientes e materiais de produção.</p></div>{editingId ? <button type="button" onClick={resetIngredientForm}>Cancelar</button> : null}</header>
                 <div className={styles.fields}>
                   <label><span>Nome</span><input required minLength={2} value={ingredientDraft.name} onChange={(e) => setIngredientDraft({ ...ingredientDraft, name: e.target.value })} /></label>
                   <label><span>Unidade</span><select value={ingredientDraft.unit} onChange={(e) => setIngredientDraft({ ...ingredientDraft, unit: e.target.value })}><option value="kg">kg</option><option value="g">g</option><option value="l">litro</option><option value="ml">ml</option><option value="un">unidade</option><option value="pct">pacote</option></select></label>
                   <label><span>Quantidade atual</span><input required min="0" step="0.001" type="number" value={ingredientDraft.availableQuantity} onChange={(e) => setIngredientDraft({ ...ingredientDraft, availableQuantity: e.target.value })} /></label>
-                  <label><span>Estoque minimo</span><input required min="0" step="0.001" type="number" value={ingredientDraft.minimumQuantity} onChange={(e) => setIngredientDraft({ ...ingredientDraft, minimumQuantity: e.target.value })} /></label>
-                  <label><span>Custo unitario</span><input required min="0" step="0.01" type="number" value={ingredientDraft.unitCost} onChange={(e) => setIngredientDraft({ ...ingredientDraft, unitCost: e.target.value })} /></label>
+                  <label><span>Estoque mínimo</span><input required min="0" step="0.001" type="number" value={ingredientDraft.minimumQuantity} onChange={(e) => setIngredientDraft({ ...ingredientDraft, minimumQuantity: e.target.value })} /></label>
+                  <label><span>Custo unitário</span><input required min="0" step="0.01" type="number" value={ingredientDraft.unitCost} onChange={(e) => setIngredientDraft({ ...ingredientDraft, unitCost: e.target.value })} /></label>
                 </div>
-                <button className={styles.primaryButton} disabled={saving}>{saving ? "Salvando..." : editingId ? "Salvar alteracoes" : "Cadastrar item"}</button>
+                <button className={styles.primaryButton} disabled={saving}>{saving ? "Salvando..." : editingId ? "Salvar alterações" : "Cadastrar item"}</button>
               </form>
 
               <form className={styles.movementPanel} onSubmit={saveMovement}>
@@ -258,8 +258,8 @@ export default function AdminEstoquePage() {
                 </div>
                 <label><span>Quantidade</span><input required min="0.001" step="0.001" type="number" value={movementDraft.quantity} onChange={(e) => setMovementDraft({ ...movementDraft, quantity: e.target.value })} /></label>
                 <label><span>Data</span><input type="datetime-local" value={movementDraft.occurredAt} onChange={(e) => setMovementDraft({ ...movementDraft, occurredAt: e.target.value })} /></label>
-                <label><span>Observacao</span><textarea value={movementDraft.note} onChange={(e) => setMovementDraft({ ...movementDraft, note: e.target.value })} placeholder="Compra, uso na producao, perda..." /></label>
-                <button className={styles.primaryButton} disabled={saving || !selectedIngredient}>Registrar movimentacao</button>
+                <label><span>Observação</span><textarea value={movementDraft.note} onChange={(e) => setMovementDraft({ ...movementDraft, note: e.target.value })} placeholder="Compra, uso na produção, perda..." /></label>
+                <button className={styles.primaryButton} disabled={saving || !selectedIngredient}>Registrar movimentação</button>
               </form>
             </section>
 
@@ -271,8 +271,8 @@ export default function AdminEstoquePage() {
                   return (
                     <article key={item.id} className={selectedId === item.id ? styles.selectedItem : ""} onClick={() => setSelectedId(item.id)}>
                       <div className={styles.itemHead}><div><h3>{item.name}</h3><span>{item.unit}</span></div><strong className={low ? styles.alert : ""}>{formatQuantity(item.availableQuantity, item.unit)}</strong></div>
-                      <div className={styles.itemMeta}><span>Minimo: {formatQuantity(item.minimumQuantity, item.unit)}</span></div>
-                      {low ? <p className={styles.warning}>Quantidade no limite ou abaixo do minimo.</p> : null}
+                      <div className={styles.itemMeta}><span>Mínimo: {formatQuantity(item.minimumQuantity, item.unit)}</span></div>
+                      {low ? <p className={styles.warning}>Quantidade no limite ou abaixo do mínimo.</p> : null}
                       <div className={styles.history}>
                         {(item.movements ?? []).slice(0, 4).map((movement) => (
                           <div key={movement.id}>

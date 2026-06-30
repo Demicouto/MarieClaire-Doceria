@@ -112,7 +112,7 @@ export default function FloatingCart() {
               </>
             ) : (
               <div className={styles.empty}>
-                <p>Seu carrinho esta vazio.</p>
+                <p>Seu carrinho está vazio.</p>
                 <button type="button" onClick={() => setOpen(false)}>
                   Continuar comprando
                 </button>

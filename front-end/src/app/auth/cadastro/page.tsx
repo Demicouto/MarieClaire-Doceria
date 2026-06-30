@@ -77,12 +77,12 @@ export default function CadastroPage() {
 
         <section className={styles.card}>
           <div className={styles.formWrap}>
-            <h2 className={styles.title}>Seja bem vindo!</h2>
+            <h2 className={styles.title}>Seja bem-vindo!</h2>
 
             <form className={styles.fields} onSubmit={handleSubmit}>
               <div className={styles.field}>
-                <label htmlFor="cadastro-email">Email</label>
-                <input id="cadastro-email" name="email" type="email" placeholder="Insira seu Email" required />
+                <label htmlFor="cadastro-email">E-mail</label>
+                <input id="cadastro-email" name="email" type="email" placeholder="Insira seu e-mail" required />
               </div>
 
               <div className={styles.field}>
@@ -120,7 +120,7 @@ export default function CadastroPage() {
             ) : null}
 
             <p className={styles.switchLine}>
-              <span>Já Possui Uma Conta?</span>
+              <span>Já possui uma conta?</span>
               <Link href="/auth/login" className={styles.switchLink}>
                 Entre
               </Link>
